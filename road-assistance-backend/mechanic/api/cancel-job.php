@@ -19,14 +19,14 @@ if ($requestId === false || $requestId <= 0) {
     exit;
 }
 
-$mechanicId = (int)$_SESSION["mechanic_id"];
+$workshopId = (int)$_SESSION["workshop_id"];
 
 $stmt = $conn->prepare("
     UPDATE assistance_requests
     SET status = 'cancelled'
-    WHERE id = ? AND mechanic_id = ? AND status = 'accepted'
+    WHERE id = ? AND workshop_id = ? AND status IN ('active', 'accepted')
 ");
-$stmt->bind_param("ii", $requestId, $mechanicId);
+$stmt->bind_param("ii", $requestId, $workshopId);
 $stmt->execute();
 
 if ($stmt->affected_rows === 0) {

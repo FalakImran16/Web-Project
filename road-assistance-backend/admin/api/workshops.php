@@ -54,13 +54,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     $stmt = $db->prepare('UPDATE workshops SET status = ? WHERE id = ? OR cnic = ?');
+    $mechVerified = in_array($status, ['verified', 'approved'], true) ? 1 : 0;
+    $mStmt = $db->prepare('UPDATE mechanics SET verified = ? WHERE workshop_id = ? OR cnic = ?');
     foreach ($ids as $id) {
         $key = (string)$id;
         if ($key === '') continue;
         $stmt->bind_param('sss', $status, $key, $key);
         $stmt->execute();
+        $mStmt->bind_param('iss', $mechVerified, $key, $key);
+        $mStmt->execute();
     }
     $stmt->close();
+    $mStmt->close();
 
     rr_admin_json(200, ['success' => true, 'workshops' => $fetchAll()]);
 }

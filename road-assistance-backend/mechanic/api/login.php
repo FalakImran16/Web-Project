@@ -45,7 +45,7 @@ if (!empty($mechanic["workshop_id"])) {
 
     if ($workshop) {
         $workshopName = $workshop["workshop_name"] ?? $workshop["title"] ?? $workshop["business_name"] ?? $workshop["name"] ?? "";
-        $badgeStatus = $workshop["badge_status"] ?? "";
+        $badgeStatus = strtolower(trim((string)($workshop["status"] ?? $workshop["badge_status"] ?? "")));
     }
 }
 

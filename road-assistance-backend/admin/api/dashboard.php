@@ -15,7 +15,7 @@ $totalComplaints = (int)$db->query('SELECT COUNT(*) AS c FROM complaints')->fetc
 $openComplaints = (int)$db->query("SELECT COUNT(*) AS c FROM complaints WHERE LOWER(status) NOT IN ('resolved', 'closed')")->fetch_assoc()['c'];
 $totalWorkshops = (int)$db->query('SELECT COUNT(*) AS c FROM workshops')->fetch_assoc()['c'];
 $pendingWorkshops = (int)$db->query("SELECT COUNT(*) AS c FROM workshops WHERE LOWER(status) = 'pending'")->fetch_assoc()['c'];
-$verifiedWorkshops = (int)$db->query("SELECT COUNT(*) AS c FROM workshops WHERE LOWER(status) = 'verified'")->fetch_assoc()['c'];
+$verifiedWorkshops = (int)$db->query("SELECT COUNT(*) AS c FROM workshops WHERE LOWER(status) IN ('verified', 'approved')")->fetch_assoc()['c'];
 $totalRecordings = (int)$db->query('SELECT COUNT(*) AS c FROM recordings')->fetch_assoc()['c'];
 
 $totalRequests = 0;

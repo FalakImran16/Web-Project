@@ -20,13 +20,14 @@ if ($requestId === false || $requestId <= 0) {
 }
 
 $workshopId = (int)$_SESSION["workshop_id"];
+$mechanicId = (int)$_SESSION["mechanic_id"];
 
 $stmt = $conn->prepare("
     UPDATE assistance_requests
-    SET status = 'active'
+    SET status = 'active', mechanic_id = ?
     WHERE id = ? AND workshop_id = ? AND status = 'pending'
 ");
-$stmt->bind_param("ii", $requestId, $workshopId);
+$stmt->bind_param("iii", $mechanicId, $requestId, $workshopId);
 $stmt->execute();
 
 if ($stmt->affected_rows === 0) {

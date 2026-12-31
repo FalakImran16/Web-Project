@@ -268,7 +268,8 @@ function initMechanicLoginApi(loginForm) {
                 }
             } catch (err) {
                 if (registerError && registerErrorText) {
-                    registerErrorText.textContent = 'register.php endpoint not found or server error.';
+                    const detail = err && err.message ? ` (${err.message})` : '';
+                    registerErrorText.textContent = `Unable to reach registration server${detail}. Make sure Apache/MySQL is running and open the app via http://localhost.`;
                     registerError.classList.remove('hidden');
                 }
                 if (registerSubmitBtn) registerSubmitBtn.disabled = false;

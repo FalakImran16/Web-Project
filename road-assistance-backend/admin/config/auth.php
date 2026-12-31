@@ -10,6 +10,28 @@ function rr_admin_json(int $status, array $payload): void
     exit;
 }
 
+function rr_admin_apply_cors(): void
+{
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($origin !== '') {
+        $allowedEnv = array_filter(array_map('trim', explode(',', (string)(getenv('CORS_ALLOWED_ORIGINS') ?: ''))));
+        $isLocalOrigin = (bool)preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#i', $origin);
+        if ($isLocalOrigin || in_array($origin, $allowedEnv, true)) {
+            header('Access-Control-Allow-Origin: ' . $origin);
+            header('Vary: Origin');
+            header('Access-Control-Allow-Credentials: true');
+            header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+            header('Access-Control-Allow-Methods: GET, POST, PATCH, PUT, DELETE, OPTIONS');
+        }
+    }
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+        http_response_code(204);
+        exit;
+    }
+}
+
+rr_admin_apply_cors();
+
 function rr_admin_start_session(): void
 {
     if (session_status() === PHP_SESSION_ACTIVE) {
@@ -21,6 +43,9 @@ function rr_admin_start_session(): void
         || (($_SERVER['SERVER_PORT'] ?? '') === '443')
         || (strtolower((string)($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')) === 'https')
     );
+    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    $isCrossOrigin = ($origin !== '' && $host !== '' && parse_url($origin, PHP_URL_HOST) !== preg_replace('/:\d+$/', '', $host));
 
     session_set_cookie_params([
         'lifetime' => 0,
@@ -28,7 +53,7 @@ function rr_admin_start_session(): void
         'domain' => '',
         'secure' => $isHttps,
         'httponly' => true,
-        'samesite' => 'Lax',
+        'samesite' => ($isHttps && $isCrossOrigin) ? 'None' : 'Lax',
     ]);
     session_start();
 }
