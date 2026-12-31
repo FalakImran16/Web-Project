@@ -104,6 +104,8 @@ function initMechanicLoginApi(loginForm) {
     const regMechanicName = document.getElementById('regMechanicName');
     const regCnicInput = document.getElementById('regCnicInput');
     const regPasswordInput = document.getElementById('regPasswordInput');
+    const regPhoneInput = document.getElementById('regPhoneInput');
+    const regAddressInput = document.getElementById('regAddressInput');
     const registerError = document.getElementById('mechanicRegisterError');
     const registerErrorText = document.getElementById('mechanicRegisterErrorText');
     const registerSubmitBtn = document.getElementById('registerMechanicSubmitBtn');
@@ -214,6 +216,8 @@ function initMechanicLoginApi(loginForm) {
             const mechanicName = regMechanicName ? regMechanicName.value.trim() : '';
             const cnicDigits = regCnicInput ? normalizeCnicDigits(regCnicInput.value) : '';
             const passwordVal = regPasswordInput ? regPasswordInput.value : '';
+            const phoneVal = regPhoneInput ? regPhoneInput.value.trim() : '';
+            const addressVal = regAddressInput ? regAddressInput.value.trim() : '';
 
             if (!workshopName || !mechanicName || cnicDigits.length !== 13 || !passwordVal) {
                 if (registerError && registerErrorText) {
@@ -234,7 +238,9 @@ function initMechanicLoginApi(loginForm) {
                         workshop_name: workshopName,
                         mechanic_name: mechanicName,
                         cnic: cnicDigits,
-                        password: passwordVal
+                        password: passwordVal,
+                        phone: phoneVal,
+                        address: addressVal
                     })
                 });
 
