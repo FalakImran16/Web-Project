@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby Workshops - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar (Consistent with User Portal) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="verified-pill">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Verified Mechanic
+                            </span>
+                        </div>
+                        <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="dashboard.html#dashboard" class="nav-link" id="navDashboard">Dashboard</a>
+                <a href="dashboard.html#history" class="nav-link" id="navHistory">History</a>
+                <a href="dashboard.html#profile" class="nav-link" id="navProfile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html#profile" class="dropdown-item" id="dropdownProfileLink">My Profile</a>
+                    <a href="dashboard.html#emergency" class="dropdown-item" id="dropdownEmergencyLink">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" style="max-width: 980px;">
+
+            <!-- Main Content Card: USR-08 Workshop Selection -->
+            <section class="workshop-selection-card" id="workshopSelectionContainer" aria-labelledby="workshopsHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Page Header Section -->
+                    <div class="workshop-page-header">
+                        <div class="workshop-header-top">
+                            <div>
+                                <div class="badge-pill">
+                                    <span class="badge-dot" aria-hidden="true"></span>
+                                    <span>5km Verified Service Radius</span>
+                                </div>
+                                <h1 id="workshopsHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                                    NEARBY WORKSHOPS
+                                </h1>
+                                <p class="subtitle-text" id="workshopsSubtitle" style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px;">
+                                    Only verified workshops displayed · <strong id="workshopCount">0</strong> found within 5km radius
+                                </p>
+                            </div>
+                            <div class="workshop-header-actions">
+                                <button type="button" id="headerRescanBtn" class="btn-secondary btn-rescan-compact" title="Rescan nearby verified workshops">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polyline points="23 4 23 10 17 10"></polyline>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                    </svg>
+                                    <span>RESCAN</span>
+                                </button>
+                                <button type="button" id="toggleRegisterWorkshopBtn" class="btn-subtle-toggle hidden">
+                                    Test Mechanic Offer (Add to Storage)
+                                </button>
+                            </div>
+                        </div>
+                        <div class="title-accent-bar" aria-hidden="true"></div>
+
+                        <!-- Live Radar / Scanning Status Banner -->
+                        <div id="radarScanBanner" class="radar-scan-banner is-scanning" role="status" aria-live="polite">
+                            <div class="radar-scan-top">
+                                <div class="radar-indicator-group">
+                                    <div class="radar-pulse-orb" aria-hidden="true">
+                                        <span class="radar-pulse-ring"></span>
+                                        <span class="radar-pulse-core"></span>
+                                    </div>
+                                    <div class="radar-text-group">
+                                        <div id="radarStatusTitle" class="radar-status-title">Scanning for verified workshops within 5km...</div>
+                                        <div id="radarContextLine" class="radar-context-line">Checking live dispatch radius</div>
+                                    </div>
+                                </div>
+                                <span id="radarLivePill" class="radar-live-pill">LIVE SCAN</span>
+                            </div>
+                            <div class="radar-progress-track" aria-hidden="true">
+                                <div id="radarProgressBar" class="radar-progress-bar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Workshop Cards List (inDrive-Style Live Pop-Up Feed) -->
+                    <div id="workshopListContainer" class="workshop-list" role="radiogroup" aria-label="Verified nearby workshops">
+                        <!-- Dynamically popped up from localStorage roadrelief_workshops -->
+                    </div>
+
+                    <!-- Empty State (Shown when scan completes with 0 verified workshops in localStorage) -->
+                    <div id="emptyWorkshopsState" class="empty-state-box hidden">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="4"></circle>
+                                <line x1="12" y1="2" x2="12" y2="4"></line>
+                                <line x1="12" y1="20" x2="12" y2="22"></line>
+                                <line x1="2" y1="12" x2="4" y2="12"></line>
+                                <line x1="20" y1="12" x2="22" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div class="empty-state-title">No verified workshops online near your location right now</div>
+                        <p class="empty-state-text">Verified workshops within 5km will pop up here automatically as soon as they come online. You can rescan or add a test offer to storage below.</p>
+                        <div class="empty-state-actions">
+                            <button type="button" id="rescanWorkshopsBtn" class="btn-secondary" style="padding: 10px 20px; font-size: 13px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-right: 6px;">
+                                    <polyline points="23 4 23 10 17 10"></polyline>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                                </svg>
+                                <span>RESCAN</span>
+                            </button>
+                            <button type="button" id="openInlineWorkshopFormBtn" class="btn-subtle-toggle">
+                                Test Mechanic Offer (Add to Storage)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Compact Collapsible / Inline "Test Mechanic Offer (Add to Storage)" Form -->
+                    <div id="registerWorkshopPanel" class="register-workshop-panel hidden" aria-labelledby="registerWorkshopTitle">
+                        <div class="register-panel-header">
+                            <h2 id="registerWorkshopTitle" class="register-panel-title">Test Mechanic Offer (Add to Storage)</h2>
+                            <button type="button" id="closeRegisterWorkshopBtn" class="modal-close-btn" aria-label="Close Test Mechanic Offer Form" style="font-size: 20px; width: 28px; height: 28px;">&times;</button>
+                        </div>
+                        <form id="registerWorkshopForm" novalidate>
+                            <div class="register-workshop-grid">
+                                <div class="profile-field-group">
+                                    <label for="wsNameInput" class="form-label">WORKSHOP NAME</label>
+                                    <input type="text" id="wsNameInput" class="form-input" style="padding-left: 14px;" placeholder="Enter verified workshop name" required>
+                                </div>
+                                <div class="profile-field-group">
+                                    <label for="wsDistanceInput" class="form-label">DISTANCE (KM)</label>
+                                    <input type="number" id="wsDistanceInput" class="form-input" style="padding-left: 14px;" placeholder="Distance within 5 km" min="0.1" max="5" step="0.1" required>
+                                </div>
+                                <div class="profile-field-group">
+                                    <label for="wsRatingInput" class="form-label">RATING</label>
+                                    <input type="number" id="wsRatingInput" class="form-input" style="padding-left: 14px;" placeholder="Rating (1.0 - 5.0)" min="1" max="5" step="0.1" required>
+                                </div>
+                                <div class="profile-field-group">
+                                    <label for="wsChargeInput" class="form-label">EST. CHARGE (PKR)</label>
+                                    <input type="text" id="wsChargeInput" class="form-input" style="padding-left: 14px;" placeholder="Min - Max (PKR)" required>
+                                </div>
+                            </div>
+                            <p id="registerWorkshopError" class="error-message hidden" role="alert" style="margin-top: 10px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <span id="registerWorkshopErrorText">Please complete all workshop fields.</span>
+                            </p>
+                            <div class="register-panel-actions">
+                                <button type="submit" class="btn-location-save" style="padding: 10px 20px;">
+                                    SAVE VERIFIED WORKSHOP
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Inline Validation Error -->
+                    <div id="workshopError" class="location-feedback error hidden" role="alert" style="margin-top: 18px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Please select a verified workshop before sending your request</span>
+                    </div>
+
+                    <!-- Action Bar (Right-aligned primary CTA matching wireframe) -->
+                    <div class="workshop-action-bar">
+                        <button type="button" id="sendWorkshopRequestBtn" class="btn-primary" style="padding: 13px 32px;">
+                            <span>SEND REQUEST</span>
+                            <span class="btn-icon" aria-hidden="true" style="margin-left: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

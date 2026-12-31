@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Tracking - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar (Consistent with User Portal) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="verified-pill">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Verified Mechanic
+                            </span>
+                        </div>
+                        <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="dashboard.html#dashboard" class="nav-link" id="navDashboard">Dashboard</a>
+                <a href="dashboard.html#history" class="nav-link" id="navHistory">History</a>
+                <a href="dashboard.html#profile" class="nav-link" id="navProfile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html#profile" class="dropdown-item" id="dropdownProfileLink">My Profile</a>
+                    <a href="dashboard.html#emergency" class="dropdown-item" id="dropdownEmergencyLink">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" style="max-width: 1080px;">
+
+            <!-- Main Content Card: USR-06 Live Tracking -->
+            <section class="live-tracking-card" id="liveTrackingContainer" aria-labelledby="trackingHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Empty State (Shown when no active roadside request exists in localStorage) -->
+                    <div id="emptyTrackingState" class="empty-state-box hidden">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                        </div>
+                        <div class="empty-state-title">No active roadside request in progress</div>
+                        <p class="empty-state-text">Once you submit a roadside assistance request and select a verified workshop, live mechanic tracking and safety controls will appear here.</p>
+                        <a href="dashboard.html" class="btn-primary" style="margin-top: 8px; text-decoration: none;">
+                            <span>BACK TO DASHBOARD</span>
+                        </a>
+                    </div>
+
+                    <!-- Active Live Tracking Content -->
+                    <div id="activeTrackingContent">
+                        <!-- Page Header Section -->
+                        <div class="tracking-page-header">
+                            <div class="badge-pill">
+                                <span class="badge-dot" aria-hidden="true"></span>
+                                <span>Live Roadside Dispatch</span>
+                            </div>
+                            <h1 id="trackingHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                                MECHANIC ON THE WAY
+                            </h1>
+                            <p class="subtitle-text tracking-header-meta" id="trackingHeaderMeta">
+                                Live location and status · ETA: <strong id="trackingEtaHeader">Calculating</strong> · Job ID: <strong id="trackingJobId">#--</strong>
+                            </p>
+                            <div class="title-accent-bar" aria-hidden="true"></div>
+                        </div>
+
+                        <!-- 2-Column Split Main Content -->
+                        <div class="tracking-main-grid">
+                            <!-- Left Column: Dark-Theme Interactive Radar / Route Map Canvas -->
+                            <div class="tracking-map-card" id="liveMapCanvas" role="region" aria-label="Live mechanic route tracker">
+                                <div class="tracking-map-grid" aria-hidden="true"></div>
+                                <div class="tracking-radar-ring tracking-radar-ring-outer" aria-hidden="true"></div>
+                                <div class="tracking-radar-ring tracking-radar-ring-inner" aria-hidden="true"></div>
+
+                                <!-- Top Map Status Strip -->
+                                <div class="tracking-map-topbar">
+                                    <span class="tracking-live-chip">
+                                        <span class="tracking-live-dot" aria-hidden="true"></span>
+                                        <span id="trackingStatusText">DISPATCH ACTIVE</span>
+                                    </span>
+                                    <span class="tracking-distance-chip" id="trackingRouteDistance">5km Verified Zone</span>
+                                </div>
+
+                                <!-- Pure SVG Route Path -->
+                                <svg class="tracking-route-svg" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+                                    <path
+                                        d="M 110 235 C 210 235, 235 125, 340 135 C 420 142, 435 90, 490 88"
+                                        fill="none"
+                                        stroke="rgba(148, 163, 184, 0.3)"
+                                        stroke-width="4"
+                                        stroke-dasharray="8 8"
+                                        stroke-linecap="round"
+                                    />
+                                    <path
+                                        id="trackingRouteProgressPath"
+                                        d="M 110 235 C 210 235, 235 125, 340 135 C 420 142, 435 90, 490 88"
+                                        fill="none"
+                                        stroke="#F59E0B"
+                                        stroke-width="4"
+                                        stroke-linecap="round"
+                                        pathLength="100"
+                                        stroke-dasharray="100"
+                                        stroke-dashoffset="68"
+                                    />
+                                </svg>
+
+                                <!-- USER PIN Marker -->
+                                <div class="tracking-pin tracking-user-pin" id="mapUserPinBox">
+                                    <div class="tracking-pin-dot user-dot" aria-hidden="true">
+                                        <span class="tracking-pin-pulse"></span>
+                                    </div>
+                                    <div class="tracking-pin-label">
+                                        <span class="pin-eyebrow">USER PIN:</span>
+                                        <span id="mapUserLocation" class="pin-value">Location not set</span>
+                                    </div>
+                                </div>
+
+                                <!-- MECHANIC PIN Marker (Animated along route) -->
+                                <div class="tracking-pin tracking-mechanic-pin" id="mapMechanicPin">
+                                    <div class="tracking-mechanic-badge">
+                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                        </svg>
+                                        <span>MECHANIC PIN: <strong id="mapMechanicEta">EN ROUTE</strong></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: 3 Stacked Status Cards -->
+                            <div class="tracking-sidebar">
+                                <!-- Card 1: MECHANIC INFO -->
+                                <div class="tracking-status-card mechanic-info-card">
+                                    <div class="tracking-card-eyebrow">MECHANIC INFO</div>
+                                    <div class="tracking-mechanic-name" id="trackingMechanicName">Verified Workshop</div>
+                                    <div class="tracking-mechanic-meta" id="trackingBikeInfo">Verified Unit</div>
+                                    <div class="tracking-mechanic-rating">
+                                        <span>Rating:</span>
+                                        <span class="workshop-star" aria-hidden="true">&#9733;</span>
+                                        <span id="trackingRatingValue">Verified</span>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2: Emergency Contact Notified -->
+                                <div class="tracking-status-card emergency-notified-card">
+                                    <div class="emergency-notified-row">
+                                        <div class="emergency-notified-icon" aria-hidden="true">
+                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                                <polyline points="9 12 11 14 15 10"></polyline>
+                                            </svg>
+                                        </div>
+                                        <div>
+                                            <div class="emergency-notified-title" id="emergencyNotifiedTitle">Emergency contact notified</div>
+                                            <div class="emergency-notified-sub" id="emergencyNotifiedSub">Safety alert active for this dispatch</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 3: RECORDING (customer preference) -->
+                                <div class="tracking-status-card recording-status-card">
+                                    <span class="recording-pref-label">RECORDING (customer preference):</span>
+                                    <span id="trackingRecordingPill" class="recording-state-pill is-on">ON</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="problem-action-bar tracking-action-bar">
+                            <button type="button" id="toggleTrackingRecordingBtn" class="btn-secondary" style="padding: 12px 24px;">
+                                <span id="toggleRecordingBtnLabel">DISABLE RECORDING</span>
+                            </button>
+
+                            <div class="tracking-cta-group">
+                                <button type="button" id="callMechanicBtn" class="btn-location-save" style="padding: 13px 24px; display: inline-flex; align-items: center; gap: 8px;">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                    </svg>
+                                    <span>CALL MECHANIC</span>
+                                </button>
+
+                                <button type="button" id="completeJobBtn" class="btn-primary" style="padding: 13px 28px;">
+                                    <span>COMPLETE &amp; REVIEW</span>
+                                    <span class="btn-icon" aria-hidden="true" style="margin-left: 6px;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Live Toast Notification -->
+    <div id="trackingToast" class="toast-notification" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="trackingToastMessage">Status updated.</span>
+    </div>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const userId =
+          Number(localStorage.getItem("roadrelief_user_id")) ||
+          Number(localStorage.getItem("userId")) ||
+          7;
+
+        const requestedId =
+          params.get("requestId") ||
+          localStorage.getItem("roadrelief_active_request_id") ||
+          localStorage.getItem("activeRequestId");
+
+        const jobIdEl = document.getElementById("trackingJobId");
+        const etaHeaderEl = document.getElementById("trackingEtaHeader");
+        const statusTextEl = document.getElementById("trackingStatusText");
+        const userPinEl = document.getElementById("mapUserLocation");
+        const mechEtaEl = document.getElementById("mapMechanicEta");
+        const mechNameEl = document.getElementById("trackingMechanicName");
+        const recPillEl = document.getElementById("trackingRecordingPill");
+        const recBtnEl = document.getElementById("toggleTrackingRecordingBtn");
+        const recLabelEl = document.getElementById("toggleRecordingBtnLabel");
+        const completeBtn = document.getElementById("completeJobBtn");
+        const callBtn = document.getElementById("callMechanicBtn");
+        const emptyState = document.getElementById("emptyTrackingState");
+        const activeContent = document.getElementById("activeTrackingContent");
+
+        let currentRequest = null;
+
+        function showToast(msg) {
+          const toast = document.getElementById("trackingToast");
+          const text = document.getElementById("trackingToastMessage");
+          if (!toast || !text) return;
+          text.textContent = msg;
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 2500);
+        }
+
+        function setRecordingUI(enabled) {
+          const isOn = Boolean(enabled);
+          if (recPillEl) {
+            recPillEl.textContent = isOn ? "ON" : "OFF";
+            recPillEl.classList.toggle("is-on", isOn);
+          }
+          if (recLabelEl) {
+            recLabelEl.textContent = isOn ? "DISABLE RECORDING" : "ENABLE RECORDING";
+          }
+        }
+
+        function renderRequest(req, userObj) {
+          currentRequest = req;
+          const reqId = req?.id ?? req?.request_id ?? req?.requestId;
+          if (reqId) {
+            localStorage.setItem("roadrelief_active_request_id", String(reqId));
+            if (jobIdEl) jobIdEl.textContent = `#${reqId}`;
+          }
+
+          const locationText =
+            req?.location_text ||
+            req?.location ||
+            userObj?.last_address ||
+            userObj?.address ||
+            "Location not set";
+          if (userPinEl) userPinEl.textContent = locationText;
+
+          const status = String(req?.status || "DISPATCH ACTIVE").toUpperCase();
+          if (statusTextEl) statusTextEl.textContent = status;
+
+          const eta = req?.eta || (status === "COMPLETED" ? "Arrived" : "12 mins");
+          if (etaHeaderEl) etaHeaderEl.textContent = eta;
+          if (mechEtaEl) mechEtaEl.textContent = status === "COMPLETED" ? "ARRIVED" : "EN ROUTE";
+
+          if (req?.workshop_name && mechNameEl) {
+            mechNameEl.textContent = req.workshop_name;
+          }
+
+          const recEnabled = Number(req?.recording_enabled ?? 1) === 1;
+          setRecordingUI(recEnabled);
+        }
+
+        async function loadTracking() {
+          const api = window.RoadReliefAPI;
+          let data = null;
+
+          try {
+            if (typeof api?.getDashboard === "function") {
+              data = await api.getDashboard(userId);
+            } else {
+              const res = await fetch(
+                `http://localhost/Web-Project/road-assistance-backend/user/api/get-dashboard.php?userId=${userId}`
+              );
+              data = await res.json();
+            }
+          } catch (err) {
+            console.warn("Tracking fetch failed:", err);
+            return;
+          }
+
+          const list =
+            data?.requests ||
+            data?.recentRequests ||
+            data?.data?.requests ||
+            [];
+
+          if (!Array.isArray(list) || list.length === 0) {
+            if (emptyState) emptyState.classList.remove("hidden");
+            if (activeContent) activeContent.classList.add("hidden");
+            return;
+          }
+
+          if (emptyState) emptyState.classList.add("hidden");
+          if (activeContent) activeContent.classList.remove("hidden");
+
+          const matched =
+            list.find((r) => String(r.id ?? r.request_id) === String(requestedId)) ||
+            list.find((r) => String(r.status || "").toLowerCase() !== "completed") ||
+            list[0];
+
+          renderRequest(matched, data?.user || data?.data?.user || null);
+        }
+
+        recBtnEl?.addEventListener("click", async () => {
+          if (!currentRequest) return;
+          const reqId = Number(currentRequest.id ?? currentRequest.request_id);
+          const nextState = !(Number(currentRequest.recording_enabled ?? 1) === 1);
+
+          try {
+            if (typeof window.RoadReliefAPI?.toggleRecording === "function") {
+              await window.RoadReliefAPI.toggleRecording(reqId, nextState, userId);
+            } else {
+              await fetch(
+                "http://localhost/Web-Project/road-assistance-backend/user/api/toggle-recording.php",
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({ requestId: reqId, userId, recordingEnabled: nextState })
+                }
+              );
+            }
+            currentRequest.recording_enabled = nextState ? 1 : 0;
+            setRecordingUI(nextState);
+            showToast(nextState ? "Recording enabled." : "Recording disabled.");
+          } catch (err) {
+            console.warn("Recording toggle error:", err);
+          }
+        });
+
+        callBtn?.addEventListener("click", () => {
+          showToast("Connecting to verified mechanic dispatch...");
+        });
+
+        completeBtn?.addEventListener("click", () => {
+          const reqId = currentRequest?.id ?? currentRequest?.request_id ?? requestedId ?? "";
+          const target = reqId ? `review.html?requestId=${encodeURIComponent(reqId)}` : "review.html";
+          window.location.href = target;
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+          loadTracking();
+          setInterval(() => {
+            if (!document.hidden) loadTracking();
+          }, 5000);
+        });
+      })();
+    </script>
+</body>
+</html>

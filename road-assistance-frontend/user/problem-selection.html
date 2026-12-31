@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's the Issue? - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar (Consistent with User Portal) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="verified-pill">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Verified Mechanic
+                            </span>
+                        </div>
+                        <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="dashboard.html#dashboard" class="nav-link" id="navDashboard">Dashboard</a>
+                <a href="dashboard.html#history" class="nav-link" id="navHistory">History</a>
+                <a href="dashboard.html#profile" class="nav-link" id="navProfile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html#profile" class="dropdown-item" id="dropdownProfileLink">My Profile</a>
+                    <a href="dashboard.html#emergency" class="dropdown-item" id="dropdownEmergencyLink">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" style="max-width: 980px;">
+
+            <!-- Main Content Card: USR-04 Problem Selection -->
+            <section class="problem-selection-card" id="problemSelectionContainer" aria-labelledby="problemHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Page Header Section -->
+                    <div class="problem-header">
+                        <div class="badge-pill">
+                            <span class="badge-dot" aria-hidden="true"></span>
+                            <span>Direct Dispatch Diagnostics</span>
+                        </div>
+                        <h1 id="problemHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                            WHAT'S THE ISSUE?
+                        </h1>
+                        <p class="subtitle-text" style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px;">
+                            Select an option or upload photo
+                        </p>
+                        <div class="title-accent-bar" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- 4-Card Issue Selector Grid -->
+                    <div class="issue-grid" role="radiogroup" aria-label="Vehicle breakdown issue options">
+                        <!-- Card 1: TYRE -->
+                        <div class="issue-card" data-issue="TYRE" role="radio" aria-checked="false" tabindex="0">
+                            <span class="issue-check-badge" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="issue-card-icon" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <circle cx="12" cy="12" r="4"></circle>
+                                    <line x1="12" y1="2" x2="12" y2="4"></line>
+                                    <line x1="12" y1="20" x2="12" y2="22"></line>
+                                    <line x1="2" y1="12" x2="4" y2="12"></line>
+                                    <line x1="20" y1="12" x2="22" y2="12"></line>
+                                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line>
+                                    <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line>
+                                    <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+                                </svg>
+                            </div>
+                            <span class="issue-card-label">TYRE</span>
+                        </div>
+
+                        <!-- Card 2: BATTERY -->
+                        <div class="issue-card" data-issue="BATTERY" role="radio" aria-checked="false" tabindex="0">
+                            <span class="issue-check-badge" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="issue-card-icon" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                    <line x1="6" y1="3" x2="6" y2="7"></line>
+                                    <line x1="18" y1="3" x2="18" y2="7"></line>
+                                    <line x1="6.5" y1="13" x2="9.5" y2="13"></line>
+                                    <line x1="8" y1="11.5" x2="8" y2="14.5"></line>
+                                    <line x1="14.5" y1="13" x2="17.5" y2="13"></line>
+                                </svg>
+                            </div>
+                            <span class="issue-card-label">BATTERY</span>
+                        </div>
+
+                        <!-- Card 3: CHAIN -->
+                        <div class="issue-card" data-issue="CHAIN" role="radio" aria-checked="false" tabindex="0">
+                            <span class="issue-check-badge" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="issue-card-icon" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="8" width="8" height="8" rx="4"></rect>
+                                    <rect x="15" y="8" width="8" height="8" rx="4"></rect>
+                                    <line x1="8" y1="10" x2="16" y2="10"></line>
+                                    <line x1="8" y1="14" x2="16" y2="14"></line>
+                                    <circle cx="5" cy="12" r="1.5" fill="currentColor"></circle>
+                                    <circle cx="19" cy="12" r="1.5" fill="currentColor"></circle>
+                                </svg>
+                            </div>
+                            <span class="issue-card-label">CHAIN</span>
+                        </div>
+
+                        <!-- Card 4: NOT SURE -->
+                        <div class="issue-card" data-issue="NOT SURE" role="radio" aria-checked="false" tabindex="0">
+                            <span class="issue-check-badge" aria-hidden="true">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <div class="issue-card-icon" aria-hidden="true">
+                                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                                    <line x1="12" y1="17" x2="12.01" y2="17" stroke-width="3"></line>
+                                </svg>
+                            </div>
+                            <span class="issue-card-label">NOT SURE</span>
+                        </div>
+                    </div>
+
+                    <!-- Optional Photo Upload Section -->
+                    <div class="photo-upload-section">
+                        <!-- Hidden file input for real device/browser selection -->
+                        <input 
+                            type="file" 
+                            id="issuePhotoInput" 
+                            accept="image/*" 
+                            class="visually-hidden" 
+                            aria-label="Upload photo of vehicle issue"
+                        >
+
+                        <!-- Dashed Photo Upload Box -->
+                        <div class="photo-dropzone" id="photoDropzone" role="button" tabindex="0" aria-label="Upload photo of vehicle issue">
+                            <!-- Empty / Prompt State (Default) -->
+                            <div class="dropzone-prompt" id="dropzonePrompt">
+                                <div class="dropzone-icon" aria-hidden="true">
+                                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                                        <circle cx="12" cy="13" r="4"></circle>
+                                    </svg>
+                                </div>
+                                <div class="dropzone-text-group">
+                                    <div class="dropzone-primary-text">Upload photo of issue</div>
+                                    <div class="dropzone-subtext">Optional: Attach photo of damaged tyre/wheel</div>
+                                </div>
+                                <span class="btn-browse-pill">Browse Image</span>
+                            </div>
+
+                            <!-- Live Photo Preview State (Shown strictly AFTER user selects a file) -->
+                            <div class="photo-preview-container hidden" id="photoPreviewContainer">
+                                <div class="photo-preview-thumb-box">
+                                    <img src="" alt="Issue Preview" id="photoPreviewImg" class="photo-preview-thumb">
+                                </div>
+                                <div class="photo-info-group">
+                                    <div class="photo-filename" id="photoFilename">damaged_issue.jpg</div>
+                                    <div class="photo-filesize" id="photoFilesize">1.2 MB · Ready for mechanic inspection</div>
+                                </div>
+                                <button type="button" id="removePhotoBtn" class="btn-remove-photo" title="Remove attached photo">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                                    </svg>
+                                    <span>Remove Photo</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inline Error Validation Message -->
+                    <div id="problemError" class="location-feedback error hidden" role="alert" style="margin-top: 20px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span id="problemErrorText">Please select an issue option or upload a photo to continue</span>
+                    </div>
+
+                    <!-- Action Bar -->
+                    <div class="problem-action-bar">
+                        <button type="button" id="backBtn" class="btn-secondary" style="padding: 12px 24px;">
+                            <span class="btn-icon" aria-hidden="true" style="margin-right: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                                    <polyline points="12 19 5 12 12 5"></polyline>
+                                </svg>
+                            </span>
+                            <span>BACK</span>
+                        </button>
+
+                        <button type="button" id="nextBtn" class="btn-primary" style="padding: 12px 32px;">
+                            <span>NEXT</span>
+                            <span class="btn-icon" aria-hidden="true" style="margin-left: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    <polyline points="12 5 19 12 12 19"></polyline>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

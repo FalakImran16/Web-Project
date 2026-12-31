@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Code - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Header / Navbar (Roadside Emergency Assistance) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container">
+            <div class="brand-group">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                        <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                        <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                        <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                    </svg>
+                </div>
+                <div class="brand-identity">
+                    <div class="brand-row">
+                        <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                        <span class="verified-pill">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Verified Mechanic
+                        </span>
+                    </div>
+                    <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                </div>
+            </div>
+            <!-- Clean unauthenticated state (Right side kept empty) -->
+            <div class="header-right"></div>
+        </div>
+    </header>
+
+    <!-- Main Viewport with Centered Verification Card -->
+    <main class="main-viewport">
+        <div class="auth-card-wrapper">
+            <section class="auth-card" aria-labelledby="verifyHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <div class="badge-pill">
+                            <span class="badge-dot" aria-hidden="true"></span>
+                            <span>Two-Factor Authentication</span>
+                        </div>
+                        <h1 id="verifyHeading" class="card-title">VERIFY CODE</h1>
+                        <p class="card-subtext">
+                            <span>Enter code sent to</span>
+                            <span id="userPhoneDisplay" class="subtext-phone">+92 300 0000000</span>
+                        </p>
+                        <div class="title-accent-bar" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- OTP Form -->
+                    <form id="otpForm" class="auth-form" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" style="text-align: center;">4-DIGIT SECURITY CODE</label>
+                            
+                            <!-- Tactile 4-Digit Inputs -->
+                            <div class="otp-container">
+                                <div class="otp-inputs" role="group" aria-label="4-digit verification code">
+                                    <input 
+                                        type="text" 
+                                        inputmode="numeric" 
+                                        pattern="[0-9]*" 
+                                        maxlength="1" 
+                                        id="otp-1" 
+                                        class="otp-digit" 
+                                        autocomplete="one-time-code" 
+                                        aria-label="Digit 1" 
+                                        required
+                                        autofocus
+                                    >
+                                    <input 
+                                        type="text" 
+                                        inputmode="numeric" 
+                                        pattern="[0-9]*" 
+                                        maxlength="1" 
+                                        id="otp-2" 
+                                        class="otp-digit" 
+                                        aria-label="Digit 2" 
+                                        required
+                                    >
+                                    <input 
+                                        type="text" 
+                                        inputmode="numeric" 
+                                        pattern="[0-9]*" 
+                                        maxlength="1" 
+                                        id="otp-3" 
+                                        class="otp-digit" 
+                                        aria-label="Digit 3" 
+                                        required
+                                    >
+                                    <input 
+                                        type="text" 
+                                        inputmode="numeric" 
+                                        pattern="[0-9]*" 
+                                        maxlength="1" 
+                                        id="otp-4" 
+                                        class="otp-digit" 
+                                        aria-label="Digit 4" 
+                                        required
+                                    >
+                                </div>
+
+                                <!-- Error Message -->
+                                <p id="otpError" class="error-message hidden" role="alert">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="12" r="10"></circle>
+                                        <line x1="12" y1="8" x2="12" y2="12"></line>
+                                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                    </svg>
+                                    <span>Error: Please enter the complete 4-digit verification code</span>
+                                </p>
+
+                                <!-- Resend OTP Section with Live Countdown -->
+                                <div class="resend-wrapper">
+                                    <button type="button" id="resendOtpBtn" class="btn-resend disabled" disabled>
+                                        <span>Resend OTP</span> <span id="resendTimer" class="timer-countdown">(00:45)</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar / Card Footer -->
+                        <div class="card-action-bar">
+                            <!-- Left: Status Indicator -->
+                            <div class="verification-status" aria-live="polite">
+                                <span class="status-pulse-dot" aria-hidden="true"></span>
+                                <span class="status-text">Auto-verification enabled</span>
+                            </div>
+
+                            <!-- Right: Verify & Continue Button -->
+                            <button type="submit" id="verifyBtn" class="btn-primary">
+                                <span>VERIFY AND CONTINUE</span>
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Trust / Safety Note -->
+            <footer class="trust-footer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Automated instant dispatch to the nearest verified mechanic once verified</span>
+            </footer>
+        </div>
+    </main>
+
+    <!-- Interactive Toast for Resend OTP -->
+    <div id="resendToast" class="resend-toast" role="status" aria-live="polite">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>New 4-digit verification code sent via SMS.</span>
+    </div>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/api-client.js"></script>
+    <script src="../js/user.js"></script>
+</body>
+</html>

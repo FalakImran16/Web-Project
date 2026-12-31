@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Workshop Verification - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body admin-workshops-body">
+    <header class="app-header admin-workshops-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container admin-dashboard-header-container">
+            <a class="brand-group admin-dashboard-brand" href="dashboard.html" aria-label="RoadRelief admin dashboard">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-dashboard-brand-label">Admin Portal</span>
+            </a>
+            <nav class="admin-dashboard-nav" aria-label="Admin navigation">
+                <a class="admin-dashboard-nav-link" href="dashboard.html">Dashboard</a>
+                <a class="admin-dashboard-nav-link active" href="workshops.html" aria-current="page">Workshops</a>
+                <a class="admin-dashboard-nav-link" href="complaints.html">Complaints</a>
+                <a class="admin-dashboard-nav-link" href="recordings.html">Recordings</a>
+                <a class="admin-dashboard-nav-link" href="badges.html">Badges</a>
+            </nav>
+            <button class="admin-logout-button" id="adminLogoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-workshops-main" id="adminWorkshops">
+        <div class="admin-workshops-container">
+            <header class="admin-workshops-heading">
+                <div>
+                    <h1>Workshop Verification</h1>
+                </div>
+            </header>
+
+            <section class="admin-workshop-tabs" aria-label="Workshop status filters">
+                <button class="admin-workshop-tab active" type="button" data-status="pending" aria-pressed="true">
+                    Pending <span class="admin-tab-count" id="pendingWorkshopTabCount">0</span>
+                </button>
+                <button class="admin-workshop-tab" type="button" data-status="verified" aria-pressed="false">
+                    Verified <span class="admin-tab-count" id="verifiedWorkshopTabCount">0</span>
+                </button>
+                <button class="admin-workshop-tab" type="button" data-status="suspended" aria-pressed="false">
+                    Suspended <span class="admin-tab-count" id="suspendedWorkshopTabCount">0</span>
+                </button>
+            </section>
+
+            <section class="admin-workshop-list" id="adminWorkshopList" aria-live="polite"></section>
+        </div>
+    </main>
+
+    <footer class="admin-workshop-action-bar" id="adminWorkshopActionBar">
+        <div class="admin-workshop-selection-status" id="adminWorkshopSelectionStatus">0 selected</div>
+        <div class="admin-workshop-actions">
+            <button class="admin-workshop-button reject" id="rejectWorkshopButton" type="button">Reject</button>
+            <button class="admin-workshop-button approve" id="approveWorkshopButton" type="button">Approve</button>
+        </div>
+    </footer>
+
+    <div class="admin-workshop-modal-backdrop hidden" id="workshopDocumentModal" role="dialog" aria-modal="true" aria-labelledby="workshopDocumentModalTitle">
+        <section class="admin-workshop-modal">
+            <header class="admin-workshop-modal-header">
+                <div>
+                    <p class="admin-workshops-kicker">WORKSHOP DOCUMENTS</p>
+                    <h2 id="workshopDocumentModalTitle">Workshop details</h2>
+                </div>
+                <button class="admin-workshop-modal-close" id="closeWorkshopDocumentModal" type="button" aria-label="Close documents">&times;</button>
+            </header>
+            <div class="admin-workshop-modal-body" id="workshopDocumentModalBody"></div>
+        </section>
+    </div>
+    <div class="admin-workshop-toast" id="adminWorkshopToast" role="status" aria-live="polite"></div>
+</body>
+</html>

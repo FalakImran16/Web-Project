@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#161B22">
+    <title>RoadRelief - Road Assistance System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body class="app-body portal-hub-body">
+    <header class="app-header portal-hub-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container portal-hub-header-container">
+            <a class="brand-group portal-hub-brand" href="index.html" aria-label="RoadRelief home">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span>RoadRelief</span>
+            </a>
+            <span class="portal-hub-header-label">Road Assistance System</span>
+        </div>
+    </header>
+
+    <main class="portal-hub-main">
+        <section class="portal-hub-content" aria-labelledby="portalHubTitle">
+            <p class="portal-hub-eyebrow">PORTAL ACCESS</p>
+            <h1 id="portalHubTitle">Roadside help, connected.</h1>
+            <p class="portal-hub-intro">Choose the portal that fits your role.</p>
+
+            <div class="portal-hub-grid" aria-label="RoadRelief portals">
+                <a class="portal-hub-card user-portal-card" href="user/login.html">
+                    <span class="portal-hub-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="8" r="4"></circle>
+                            <path d="M4 21a8 8 0 0 1 16 0"></path>
+                        </svg>
+                    </span>
+                    <span class="portal-hub-card-copy">
+                        <span class="portal-hub-card-title">User Portal</span>
+                        <span class="portal-hub-card-description">Request roadside assistance and follow your service.</span>
+                    </span>
+                    <span class="portal-hub-card-status" id="userPortalStatus">Inactive</span>
+                    <span class="portal-hub-card-action">Open User Portal <span aria-hidden="true">&rarr;</span></span>
+                </a>
+
+                <a class="portal-hub-card mechanic-portal-card" href="mechanic/login.html">
+                    <span class="portal-hub-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14.7 6.3a5 5 0 0 0-6.9 6.9L3 18l3 3 4.8-4.8a5 5 0 0 0 6.9-6.9L14 13l-3-3z"></path>
+                            <path d="m16 5 3-3 3 3-3 3"></path>
+                        </svg>
+                    </span>
+                    <span class="portal-hub-card-copy">
+                        <span class="portal-hub-card-title">Mechanic Portal</span>
+                        <span class="portal-hub-card-description">Manage workshop access and assigned assistance requests.</span>
+                    </span>
+                    <span class="portal-hub-card-status" id="mechanicPortalStatus">Inactive</span>
+                    <span class="portal-hub-card-action">Open Mechanic Portal <span aria-hidden="true">&rarr;</span></span>
+                </a>
+
+                <a class="portal-hub-card admin-portal-card" id="adminPortalLink" href="admin/login.html">
+                    <span class="portal-hub-card-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                    </span>
+                    <span class="portal-hub-card-copy">
+                        <span class="portal-hub-card-title">Admin Portal</span>
+                        <span class="portal-hub-card-description">Review workshops, complaints, recordings, and rules.</span>
+                    </span>
+                    <span class="portal-hub-card-status" id="adminPortalStatus">Inactive</span>
+                    <span class="portal-hub-card-action">Open Admin Portal <span aria-hidden="true">&rarr;</span></span>
+                </a>
+            </div>
+
+            <p class="portal-hub-data-summary" id="portalDataSummary" role="status" aria-live="polite">
+                Stored records: <strong id="portalRequestCount">0</strong> requests
+                <span aria-hidden="true">·</span>
+                <strong id="portalWorkshopCount">0</strong> workshops
+            </p>
+        </section>
+    </main>
+
+    <footer class="portal-hub-footer">
+        <p>RoadRelief <span aria-hidden="true">·</span> Assistance for the road ahead</p>
+    </footer>
+    <script>
+        (async function syncMechanicPortalStatus() {
+            const statusEl = document.getElementById('mechanicPortalStatus');
+            const linkEl = document.querySelector('.mechanic-portal-card');
+            if (!statusEl) return;
+
+            try {
+                const res = await fetch(
+                    'http://localhost/Web-Project/road-assistance-backend/mechanic/api/profile.php',
+                    { method: 'GET', credentials: 'include' }
+                );
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data && data.ok && data.mechanic) {
+                    statusEl.textContent = 'Active';
+                    statusEl.classList.remove('is-inactive');
+                    statusEl.classList.add('is-active');
+                    if (linkEl) linkEl.href = 'mechanic/dashboard.html';
+                }
+            } catch (_) {
+                // Keep existing app.js status if backend check fails
+            }
+        })();
+    </script>
+</body>
+</html>

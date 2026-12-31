@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Admin Dashboard - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body admin-dashboard-body">
+    <header class="app-header admin-dashboard-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container admin-dashboard-header-container">
+            <a class="brand-group admin-dashboard-brand" href="dashboard.html" aria-label="RoadRelief admin dashboard">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-dashboard-brand-label">Admin Portal</span>
+            </a>
+
+            <nav class="admin-dashboard-nav" aria-label="Admin navigation">
+                <a class="admin-dashboard-nav-link active" href="dashboard.html" aria-current="page">Dashboard</a>
+                <a class="admin-dashboard-nav-link" href="workshops.html">Workshops</a>
+                <a class="admin-dashboard-nav-link" href="complaints.html">Complaints</a>
+                <a class="admin-dashboard-nav-link" href="recordings.html">Recordings</a>
+                <a class="admin-dashboard-nav-link" href="badges.html">Badges</a>
+            </nav>
+
+            <button class="admin-logout-button" id="adminLogoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-dashboard-main" id="adminDashboard">
+        <div class="admin-dashboard-container">
+            <header class="admin-dashboard-page-header">
+                <h1 class="admin-dashboard-title">OVERVIEW</h1>
+                <p class="admin-dashboard-subtitle">System summary · Daily telemetry &amp; urgent action queues</p>
+            </header>
+
+            <section class="admin-metrics-grid" aria-label="System metrics">
+                <article class="admin-metric-card" id="openComplaintsCard" role="link" tabindex="0" aria-label="Open complaints">
+                    <h2 class="admin-metric-label">Total Requests</h2>
+                    <p class="admin-metric-value" id="totalRequestsMetric" aria-live="polite">0</p>
+                </article>
+                <article class="admin-metric-card">
+                    <h2 class="admin-metric-label">Active Now</h2>
+                    <p class="admin-metric-value" id="activeNowMetric" aria-live="polite">0</p>
+                </article>
+                <article class="admin-metric-card">
+                    <h2 class="admin-metric-label">Open Complaints</h2>
+                    <p class="admin-metric-value" id="openComplaintsMetric" aria-live="polite">0</p>
+                </article>
+            </section>
+
+            <section class="admin-pending-panel" aria-labelledby="pendingVerificationTitle">
+                <div class="admin-section-heading">
+                    <div>
+                        <h2 class="admin-section-title" id="pendingVerificationTitle">Pending Workshop Verification List</h2>
+                    </div>
+                    <span class="admin-queue-count" id="pendingWorkshopCount">0 pending</span>
+                </div>
+                <ul class="admin-pending-list" id="pendingWorkshopList" aria-live="polite">
+                    <li class="admin-pending-empty">Loading pending verification requests...</li>
+                </ul>
+            </section>
+
+            <footer class="admin-dashboard-action-bar">
+                <p class="admin-system-status" id="adminSystemStatus" role="status">
+                    <span class="admin-status-dot" aria-hidden="true"></span>
+                    <span id="adminSystemStatusMessage">System Status: All Services Operational</span>
+                </p>
+                <button class="btn-primary admin-export-button" id="exportMetricsButton" type="button">
+                    Export Metrics
+                </button>
+            </footer>
+        </div>
+    </main>
+</body>
+</html>

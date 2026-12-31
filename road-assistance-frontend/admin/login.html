@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Admin Login - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body">
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container">
+            <div class="brand-group" aria-label="RoadRelief Admin Portal">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-login-brand-label">Admin Portal</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-login-main">
+        <section class="admin-login-card" aria-labelledby="adminLoginHeading">
+            <header class="admin-login-heading">
+                <h1 id="adminLoginHeading" class="admin-login-title">STAFF AUTHENTICATION</h1>
+                <p class="admin-login-subtitle">Restricted operational access only</p>
+            </header>
+
+            <div class="admin-login-form-area">
+                <form id="adminLoginForm" class="admin-login-form" novalidate>
+                    <div class="admin-login-field">
+                        <label class="admin-login-label" for="adminEmail">Email address</label>
+                        <input
+                            class="admin-login-input"
+                            id="adminEmail"
+                            name="email"
+                            type="email"
+                            autocomplete="username"
+                            inputmode="email"
+                            aria-describedby="adminEmailError"
+                            required
+                        >
+                        <p class="admin-login-field-error" id="adminEmailError" aria-live="polite"></p>
+                    </div>
+
+                    <div class="admin-login-field">
+                        <label class="admin-login-label" for="adminPassword">Password</label>
+                        <input
+                            class="admin-login-input"
+                            id="adminPassword"
+                            name="password"
+                            type="password"
+                            autocomplete="current-password"
+                            minlength="8"
+                            aria-describedby="adminPasswordError"
+                            required
+                        >
+                        <p class="admin-login-field-error" id="adminPasswordError" aria-live="polite"></p>
+                    </div>
+
+                    <p class="admin-login-note">Note: Public signup disabled.</p>
+                    <p id="adminAuthError" class="admin-login-error hidden" role="alert"></p>
+                </form>
+            </div>
+
+            <footer class="admin-login-actions">
+                <button class="btn-primary admin-login-submit" id="adminLoginButton" type="submit" form="adminLoginForm">
+                    LOGIN
+                </button>
+            </footer>
+        </section>
+    </main>
+</body>
+</html>

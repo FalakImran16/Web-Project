@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                        <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                        <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                        <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                    </svg>
+                </div>
+                <div class="brand-identity">
+                    <div class="brand-row">
+                        <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                        <span class="verified-pill">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Verified Mechanic
+                        </span>
+                    </div>
+                    <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="#dashboard" class="nav-link active" id="navDashboard" data-view="dashboard" aria-current="page">Dashboard</a>
+                <a href="#history" class="nav-link" id="navHistory" data-view="history">History</a>
+                <a href="#profile" class="nav-link" id="navProfile" data-view="profile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="#profile" class="dropdown-item" id="dropdownProfileLink" data-view="profile">My Profile</a>
+                    <a href="#emergency" class="dropdown-item" id="dropdownEmergencyLink" data-view="emergency">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container">
+
+            <!-- Persistent Page Header Section -->
+            <section class="dashboard-page-header" aria-labelledby="welcomeTitle">
+                <div class="welcome-box">
+                    <div class="badge-pill">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        <span>Verified Motorist Account</span>
+                    </div>
+                    <h1 id="welcomeTitle" class="welcome-heading">
+                        HI, <span id="userNameGreeting">USER</span>
+                        <button type="button" id="editNameBtn" class="btn-edit-name" title="Edit your name">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                            <span>Edit Name</span>
+                        </button>
+                    </h1>
+                    <div class="header-subtitle-row">
+                        <span class="subtitle-text">Your requests and emergency contact</span>
+                        <span class="subtitle-separator">·</span>
+                        <span class="location-badge">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="location-icon" aria-hidden="true">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                <circle cx="12" cy="10" r="3"></circle>
+                            </svg>
+                            <span id="userLocationDisplay">Location not set</span>
+                        </span>
+                    </div>
+                    <div class="title-accent-bar" aria-hidden="true"></div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 VIEW 1: DASHBOARD OVERVIEW (Active by default)
+                 ================================================================= -->
+            <div id="viewDashboard" class="dashboard-view">
+                <!-- Location Configuration Bar Card -->
+                <section class="location-bar-card" aria-label="Breakdown Location Settings">
+                    <div class="location-card-header">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="location-icon-glow" aria-hidden="true">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div>
+                                <h2 class="card-title" style="margin: 0; font-size: 16px;">CURRENT BREAKDOWN LOCATION</h2>
+                                <span class="location-subtext">Enter or update your exact roadside position so nearby verified mechanics can reach you</span>
+                            </div>
+                        </div>
+                        <span id="locationStatusBadge" class="location-status-pill">Location Not Set</span>
+                    </div>
+
+                    <div class="location-input-row">
+                        <div class="location-input-container">
+                            <div class="input-container">
+                                <span class="input-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="manualLocationInput" 
+                                    class="form-input" 
+                                    placeholder="Enter street, landmark, road name, or city..."
+                                    aria-label="Street, landmark or road location"
+                                >
+                            </div>
+                        </div>
+
+                        <button type="button" id="saveLocationBtn" class="btn-location-save">
+                            SAVE LOCATION
+                        </button>
+
+                        <button type="button" id="useGpsBtn" class="btn-location-gps" title="Detect device GPS coordinates">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="gps-icon" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="3" r="1"></circle>
+                                <line x1="12" y1="2" x2="12" y2="6"></line>
+                                <line x1="12" y1="18" x2="12" y2="22"></line>
+                                <line x1="2" y1="12" x2="6" y2="12"></line>
+                                <line x1="18" y1="12" x2="22" y2="12"></line>
+                            </svg>
+                            <span id="gpsBtnText">USE GPS</span>
+                        </button>
+
+                        <button type="button" id="openMapModalBtn" class="btn-location-map" title="Search or pick location on interactive map">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                                <line x1="8" y1="2" x2="8" y2="18"></line>
+                                <line x1="16" y1="6" x2="16" y2="22"></line>
+                            </svg>
+                            <span>PICK ON MAP</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Feedback Message Container -->
+                    <div id="locationFeedback" class="location-feedback hidden" role="alert"></div>
+                </section>
+                <!-- Active Request Banner (Shown dynamically ONLY if an active request exists in localStorage) -->
+                <section class="active-request-banner hidden" id="activeRequestBanner" role="button" tabindex="0" aria-label="View Active Roadside Assistance Request">
+                    <div class="banner-left">
+                        <div class="banner-icon-box" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                        <div class="banner-details">
+                            <div class="banner-tag-title" id="activeBannerTag">ACTIVE ASSISTANCE REQUEST</div>
+                            <div class="banner-meta">
+                                Mechanic assigned: <strong id="assignedMechanicName">Assigned Mechanic</strong> · <span class="status-live-track">Status: <strong id="assignedRequestStatus">En Route</strong></span>
+                            </div>
+                            <div class="banner-hint">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                </svg>
+                                <span>Click banner to view live GPS navigation & security recording</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="banner-right">
+                        <span class="badge-status-progress">
+                            <span class="pulse-indicator" aria-hidden="true"></span>
+                            IN PROGRESS
+                        </span>
+                        <span class="banner-arrow" aria-hidden="true">→</span>
+                    </div>
+                </section>
+
+                <!-- Two-Column Grid underneath -->
+                <div class="dashboard-grid">
+                    <!-- Left Card — RECENT REQUESTS (Dynamically populated from localStorage) -->
+                    <section class="dashboard-card recent-requests-card" aria-labelledby="recentRequestsHeading">
+                        <div class="card-head">
+                            <h2 id="recentRequestsHeading" class="card-section-title">RECENT REQUESTS</h2>
+                            <span class="card-count-badge" id="recentRequestsCount">0 Completed</span>
+                        </div>
+                        
+                        <div class="requests-list" id="recentRequestsList">
+                            <!-- Populated dynamically by JavaScript -->
+                        </div>
+
+                        <!-- Empty State (Shown when no requests are found in localStorage) -->
+                        <div class="empty-state-box hidden" id="emptyRecentRequests">
+                            <div class="empty-state-icon" aria-hidden="true">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <polyline points="12 6 12 12 14 14"></polyline>
+                                </svg>
+                            </div>
+                            <div class="empty-state-title">No mechanic requests yet</div>
+                            <p class="empty-state-text">No mechanic requests yet. When you request roadside assistance, your active and completed jobs will appear here.</p>
+                        </div>
+                    </section>
+
+                    <!-- Right Card — EMERGENCY CONTACT CARD (Dynamically populated from localStorage) -->
+                    <section class="dashboard-card emergency-card" aria-labelledby="emergencyContactHeading">
+                        <div class="card-head">
+                            <div class="head-with-icon">
+                                <div class="emergency-icon-glow" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                    </svg>
+                                </div>
+                                <h2 id="emergencyContactHeading" class="card-section-title">EMERGENCY CONTACT CARD</h2>
+                            </div>
+                            <span class="shield-active-pill">Safety Armed</span>
+                        </div>
+                        <div class="emergency-content">
+                            <!-- Filled Contact State (Shown when contact exists in localStorage) -->
+                            <div class="contact-highlight hidden" id="filledContactState">
+                                <div class="contact-avatar" id="emergencyAvatar" aria-hidden="true">EC</div>
+                                <div class="contact-details">
+                                    <div class="contact-primary-line">
+                                        Contact: <strong id="emergencyContactName">Contact Name</strong> (<span id="emergencyContactPhone">+92 300 0000000</span>)
+                                    </div>
+                                    <span class="contact-relationship">Primary Guardian / Emergency Kin</span>
+                                </div>
+                                <button type="button" class="btn-edit-contact" id="editEmergencyContactBtn" title="Edit Contact">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                    <span>Edit</span>
+                                </button>
+                            </div>
+
+                            <!-- Empty Contact State (Shown when no contact is set) -->
+                            <div class="empty-contact-box hidden" id="emptyContactState">
+                                <div class="empty-contact-icon" aria-hidden="true">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="8.5" cy="7" r="4"></circle>
+                                        <line x1="20" y1="8" x2="20" y2="14"></line>
+                                        <line x1="23" y1="11" x2="17" y2="11"></line>
+                                    </svg>
+                                </div>
+                                <div class="empty-contact-message">No emergency contact set yet</div>
+                                <p class="empty-contact-subtext">Add a guardian or trusted contact to enable automated emergency SMS dispatch with live GPS tracking.</p>
+                                <button type="button" class="btn-add-contact" id="addEmergencyContactBtn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                                    <span>Add Emergency Contact</span>
+                                </button>
+                            </div>
+
+                            <div class="sms-trigger-box">
+                                <div class="sms-trigger-info">
+                                    <div class="sms-trigger-label">Emergency SMS Automation</div>
+                                    <p class="sms-trigger-desc">Automatic SMS trigger on accepted dispatch</p>
+                                </div>
+                                <label class="switch-toggle" aria-label="Toggle automatic SMS trigger on accepted dispatch">
+                                    <input type="checkbox" id="emergencySmsToggle" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="sms-status-note" id="smsStatusFeedback">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5" aria-hidden="true">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                <span>Live GPS coordinates & mechanic info will be dispatched automatically upon request</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Action Bar / Primary CTA -->
+                <section class="dashboard-action-bar" aria-label="Emergency Action">
+                    <div class="action-bar-left-hint">
+                        <span class="sos-pulse-dot" aria-hidden="true"></span>
+                        <span>24/7 Verified Emergency Rescue Mechanics on Standby</span>
+                    </div>
+                    <button type="button" id="sendHelpNowBtn" class="btn-emergency-action">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="sos-icon" aria-hidden="true">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                        </svg>
+                        <span>SEND HELP NOW</span>
+                    </button>
+                </section>
+            </div>
+
+            <!-- =================================================================
+                 VIEW 2: HISTORY VIEW (Clean request log & empty state)
+                 ================================================================= -->
+            <div id="viewHistory" class="dashboard-view hidden">
+                <section class="dashboard-card" aria-labelledby="historyHeading">
+                    <div class="card-head">
+                        <h2 id="historyHeading" class="card-section-title">SERVICE & DISPATCH HISTORY</h2>
+                        <span class="card-count-badge" id="historyTotalCount">0 Call-outs</span>
+                    </div>
+
+                    <!-- Dynamic List of Past Requests -->
+                    <div class="requests-list" id="historyRequestsList">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Clean Reassuring Empty State for History -->
+                    <div class="empty-state-box" id="emptyHistoryState">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 14 14"></polyline>
+                            </svg>
+                        </div>
+                        <div class="empty-state-title">No past requests yet — you haven't called a mechanic yet</div>
+                        <p class="empty-state-text">Whenever you call for urgent roadside rescue, flat tyre replacement, fuel delivery, or battery jump start, full verified mechanic reports and service logs will appear here.</p>
+                        <button type="button" class="btn-primary" id="historyRequestHelpBtn" style="margin-top: 8px;">
+                            <span>Request Mechanic Now</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- =================================================================
+                 VIEW 3: PROFILE & EMERGENCY CONTACT SETTINGS
+                 ================================================================= -->
+            <div id="viewProfile" class="dashboard-view hidden">
+                <div class="profile-grid">
+                    <!-- Personal Info Card -->
+                    <section class="profile-card" aria-labelledby="personalInfoHeading">
+                        <h2 id="personalInfoHeading" class="profile-card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>MOTORIST PROFILE INFORMATION</span>
+                        </h2>
+
+                        <form id="profileForm" class="profile-fields" novalidate>
+                            <div class="profile-field-group">
+                                <label for="profileNameInput" class="form-label">FULL NAME</label>
+                                <div class="input-container">
+                                    <input type="text" id="profileNameInput" class="form-input" placeholder="Enter your full name" required>
+                                </div>
+                            </div>
+
+                            <div class="profile-field-group">
+                                <label for="profilePhoneInput" class="form-label">REGISTERED MOBILE NUMBER</label>
+                                <div class="input-container">
+                                    <input type="tel" id="profilePhoneInput" class="form-input" placeholder="+92 300 0000000" required>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Emergency Contact Settings Card -->
+                    <section class="profile-card" id="emergencySettingsSection" aria-labelledby="emergencySettingsHeading">
+                        <h2 id="emergencySettingsHeading" class="profile-card-title">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <span>EMERGENCY CONTACT & SAFETY DISPATCH</span>
+                        </h2>
+
+                        <div class="profile-fields">
+                            <div class="profile-field-group">
+                                <label for="profileEmergencyNameInput" class="form-label">GUARDIAN / KIN FULL NAME</label>
+                                <div class="input-container">
+                                    <input type="text" id="profileEmergencyNameInput" class="form-input" placeholder="e.g. Tariq Mahmood" required>
+                                </div>
+                            </div>
+
+                            <div class="profile-field-group">
+                                <label for="profileEmergencyPhoneInput" class="form-label">EMERGENCY MOBILE NUMBER</label>
+                                <div class="input-container">
+                                    <input type="tel" id="profileEmergencyPhoneInput" class="form-input" placeholder="+92 321 0000000" required>
+                                </div>
+                            </div>
+
+                            <p class="helper-text" style="margin-top: 2px;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                <span>Automatic SMS with your live GPS location will be sent to this contact whenever you request rescue.</span>
+                            </p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Profile Save Action Bar -->
+                <div class="profile-actions-bar">
+                    <button type="button" id="profileSignOutBtn" class="btn-signout">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                        <span>SIGN OUT</span>
+                    </button>
+
+                    <button type="button" id="saveProfileBtn" class="btn-primary">
+                        <span>SAVE CHANGES</span>
+                        <span class="btn-icon" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Edit Name Quick Modal Dialog -->
+    <div id="editNameModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editNameModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="editNameModalTitle" class="modal-title">UPDATE YOUR NAME</h3>
+                <button type="button" id="closeEditNameModal" class="modal-close-btn" aria-label="Close dialog">&times;</button>
+            </div>
+            <form id="editNameForm" novalidate>
+                <div class="modal-body">
+                    <label for="modalNameInput" class="form-label">FULL NAME</label>
+                    <div class="input-container">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </span>
+                        <input 
+                            type="text" 
+                            id="modalNameInput" 
+                            class="form-input" 
+                            placeholder="Enter your full name" 
+                            required
+                        >
+                    </div>
+                    <p id="modalNameError" class="error-message hidden" role="alert">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                        <span>Error: Name cannot be blank</span>
+                    </p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="cancelEditNameBtn" class="btn-secondary">CANCEL</button>
+                    <button type="submit" class="btn-primary" style="padding: 10px 22px;">SAVE NAME</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         Google Maps / Interactive Pin Picker Modal
+         ========================================================================= -->
+    <div id="mapPickerModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="mapModalTitle">
+        <div class="modal-card map-modal-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon-badge" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+                            <line x1="8" y1="2" x2="8" y2="18"></line>
+                            <line x1="16" y1="6" x2="16" y2="22"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2 id="mapModalTitle" class="modal-title">PICK SPOT ON GOOGLE MAPS</h2>
+                        <p class="modal-subtitle">Search address or click/drag the pin to pin-point your emergency location</p>
+                    </div>
+                </div>
+                <button type="button" id="closeMapModalBtn" class="modal-close-btn" aria-label="Close Map Modal">&times;</button>
+            </div>
+
+            <div class="map-modal-body">
+                <!-- Search bar within Map -->
+                <div class="map-search-row">
+                    <div class="map-search-container input-container">
+                        <span class="input-icon" aria-hidden="true">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </span>
+                        <input 
+                            type="text" 
+                            id="mapSearchInput" 
+                            class="form-input" 
+                            placeholder="Search area, landmark, or street..." 
+                            aria-label="Search map location"
+                        >
+                    </div>
+                    <button type="button" id="mapSearchBtn" class="btn-secondary" style="padding: 12px 18px;">
+                        SEARCH
+                    </button>
+                </div>
+
+                <!-- Interactive Map Canvas / Simulation -->
+                <div class="map-interactive-viewport">
+                    <div id="mapCanvas" class="map-canvas-container" tabindex="0" role="application" aria-label="Interactive Map Pin Placement">
+                        <!-- Stylized Road Grid Layer -->
+                        <div class="map-grid-layer" aria-hidden="true"></div>
+                        <div class="map-crosshair-center" aria-hidden="true">+</div>
+                        
+                        <!-- Interactive Pin Marker -->
+                        <div id="mapPinMarker" class="map-pin-marker" aria-label="Current selected location pin">
+                            <div class="map-pin-pulse"></div>
+                            <svg width="34" height="46" viewBox="0 0 24 32" fill="none">
+                                <path d="M12 0C5.373 0 0 5.373 0 12c0 9 12 20 12 20s12-11 12-20c0-6.627-5.373-12-12-12z" fill="#EA580C"/>
+                                <circle cx="12" cy="12" r="5" fill="#FFFFFF"/>
+                                <circle cx="12" cy="12" r="2.5" fill="#161B22"/>
+                            </svg>
+                        </div>
+
+                        <!-- Map helper floating badge -->
+                        <div class="map-hint-pill">
+                            <span id="mapNoticeText">Click anywhere on the map or drag pin to adjust</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Selection Info & External Maps Link -->
+                <div class="map-selection-card">
+                    <div>
+                        <div class="map-selected-label">SELECTED BREAKDOWN SPOT</div>
+                        <div id="mapSelectedAddress" class="map-selected-address">Location not selected</div>
+                        <div id="mapSelectedCoords" class="map-selected-coords">Coordinates: Pending selection</div>
+                    </div>
+                    <a id="googleMapsExternalLink" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="google-maps-external-link">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                        <span>Open in Google Maps</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" id="cancelMapModalBtn" class="btn-secondary">CANCEL</button>
+                <button type="button" id="confirmMapLocationBtn" class="btn-primary" style="padding: 11px 24px;">CONFIRM &amp; USE LOCATION</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Toast Notification -->
+    <div id="dashboardToast" class="toast-notification" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastMessage">Changes saved successfully.</span>
+    </div>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

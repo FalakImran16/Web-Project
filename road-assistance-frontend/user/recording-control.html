@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Recording - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar (Consistent with User Portal) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="verified-pill">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Verified Mechanic
+                            </span>
+                        </div>
+                        <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="dashboard.html#dashboard" class="nav-link" id="navDashboard">Dashboard</a>
+                <a href="dashboard.html#history" class="nav-link" id="navHistory">History</a>
+                <a href="dashboard.html#profile" class="nav-link" id="navProfile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html#profile" class="dropdown-item" id="dropdownProfileLink">My Profile</a>
+                    <a href="dashboard.html#emergency" class="dropdown-item" id="dropdownEmergencyLink">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" style="max-width: 980px;">
+
+            <!-- Main Content Card: USR-05 Recording Control -->
+            <section class="recording-control-card" id="recordingControlContainer" aria-labelledby="recordingHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Page Header Section -->
+                    <div class="recording-header">
+                        <div class="badge-pill">
+                            <span class="badge-dot" aria-hidden="true"></span>
+                            <span>Safety &amp; Dispatch Confirmation</span>
+                        </div>
+                        <h1 id="recordingHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                            SESSION RECORDING
+                        </h1>
+                        <p class="subtitle-text" style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px;">
+                            Review request &amp; toggle safety recording
+                        </p>
+                        <div class="title-accent-bar" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Request Summary Card -->
+                    <div class="request-summary-card" aria-labelledby="requestSummaryTitle">
+                        <div class="summary-header-row">
+                            <h2 id="requestSummaryTitle" class="summary-label">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                                </svg>
+                                <span>REQUEST SUMMARY:</span>
+                            </h2>
+                            <span id="summaryPhotoBadge" class="summary-photo-badge hidden">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                                    <polyline points="21 15 16 10 5 21"></polyline>
+                                </svg>
+                                <span id="summaryPhotoText">Photo attached</span>
+                            </span>
+                        </div>
+
+                        <div class="summary-details-row">
+                            <span class="summary-item">
+                                <span class="summary-key">Issue:</span>
+                                <strong id="summaryIssue" class="summary-val">Not specified</strong>
+                            </span>
+                            <span class="summary-sep" aria-hidden="true">·</span>
+                            <span class="summary-item">
+                                <span class="summary-key">Vehicle:</span>
+                                <strong id="summaryVehicle" class="summary-val">Not specified</strong>
+                            </span>
+                            <span class="summary-sep" aria-hidden="true">·</span>
+                            <span class="summary-item">
+                                <span class="summary-key">Location:</span>
+                                <strong id="summaryLocation" class="summary-val">Not set</strong>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Audio / Video Session Recording Toggle Card -->
+                    <div class="recording-toggle-card is-recording" id="recordingToggleCard">
+                        <div class="recording-info-group">
+                            <div class="recording-icon-box" id="recordingIconBox" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M23 7l-7 5 7 5V7z"></path>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg>
+                            </div>
+                            <div class="recording-text-group">
+                                <h2 class="recording-title">AUDIO / VIDEO SESSION RECORDING</h2>
+                                <p class="recording-subtext">Recordings reviewed by admin for disputes only</p>
+                            </div>
+                        </div>
+
+                        <div class="segmented-toggle" role="radiogroup" aria-label="Audio and video session recording toggle">
+                            <button type="button" id="recordingOnBtn" class="segment-btn active" role="radio" aria-checked="true">
+                                ON
+                            </button>
+                            <button type="button" id="recordingOffBtn" class="segment-btn" role="radio" aria-checked="false">
+                                OFF
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notice Line -->
+                    <p class="recording-notice-line">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>Notice: Mechanic always receives notice that session &quot;may be recorded&quot;.</span>
+                    </p>
+
+                    <!-- Action Bar -->
+                    <div class="problem-action-bar">
+                        <button type="button" id="cancelRequestBtn" class="btn-secondary" style="padding: 12px 26px;">
+                            <span>CANCEL</span>
+                        </button>
+
+                        <button type="button" id="sendRequestBtn" class="btn-primary" style="padding: 12px 30px;">
+                            <span>SEND REQUEST</span>
+                            <span class="btn-icon" aria-hidden="true" style="margin-left: 6px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

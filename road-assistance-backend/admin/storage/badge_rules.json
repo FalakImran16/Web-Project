@@ -1,0 +1,15 @@
+{
+    "active": {
+        "minRating": 4.5,
+        "maxComplaints": 1
+    },
+    "warning": {
+        "minRating": 3.5,
+        "maxComplaints": 3
+    },
+    "suspended": {
+        "maxComplaints": 4
+    },
+    "updatedAt": "2026-12-29T15:48:55+00:00",
+    "updatedBy": "admin@roadrelief.pk"
+}

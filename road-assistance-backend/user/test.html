@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="saveEmergency()">4. Save Emergency Contact</button>
+  <button onclick="createReq()">5. Create Request</button>
+  <button onclick="toggleRec()">6. Toggle Recording</button>
+  <button onclick="getDash()">7. Get Dashboard</button>
+  <button onclick="sendReview()">8. Submit Review</button>
+  <pre id="out"></pre>
+
+  <script>
+    const BASE = "http://localhost/road%20assistance-backend/api";
+    const userId = 1;
+    let requestId = 1;
+
+    async function show(res) {
+      document.getElementById("out").textContent = await res.text();
+    }
+
+    async function saveEmergency() {
+      const r = await fetch(`${BASE}/save-emergency-contact.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId,
+          contactName: "Tariq Mahmood",
+          contactPhone: "03211234567",
+          smsEnabled: 1
+        })
+      });
+      await show(r);
+    }
+
+    async function createReq() {
+      const fd = new FormData();
+      fd.append("userId", userId);
+      fd.append("issue", "TYRE");
+      fd.append("vehicleType", "Scooty");
+      fd.append("locationText", "Johar Town, Lahore");
+      fd.append("recordingEnabled", 1);
+
+      const r = await fetch(`${BASE}/create-request.php`, {
+        method: "POST",
+        body: fd
+      });
+      const text = await r.text();
+      document.getElementById("out").textContent = text;
+      const json = JSON.parse(text);
+      if (json.requestId) requestId = json.requestId;
+    }
+
+    async function toggleRec() {
+      const r = await fetch(`${BASE}/toggle-recording.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ requestId, recordingEnabled: 0 })
+      });
+      await show(r);
+    }
+
+    async function getDash() {
+      const r = await fetch(`${BASE}/get-dashboard.php?userId=${userId}`);
+      await show(r);
+    }
+
+    async function sendReview() {
+      const r = await fetch(`${BASE}/submit-review.php`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          requestId,
+          userId,
+          workshopName: "Verified Service Partner",
+          rating: 5,
+          comment: "Fast and polite service"
+        })
+      });
+      await show(r);
+    }
+  </script>
+</body>
+</html>

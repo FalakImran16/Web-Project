@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Your Experience - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Navigation Bar (Consistent with User Portal) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                            <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="verified-pill">
+                                <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                Verified Mechanic
+                            </span>
+                        </div>
+                        <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="nav-links" aria-label="Main Navigation">
+                <a href="dashboard.html#dashboard" class="nav-link" id="navDashboard">Dashboard</a>
+                <a href="dashboard.html#history" class="nav-link" id="navHistory">History</a>
+                <a href="dashboard.html#profile" class="nav-link" id="navProfile">Profile</a>
+            </nav>
+
+            <!-- Right: Circular User Profile Avatar Badge & Dropdown -->
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="userMenuBtn" aria-expanded="false" aria-haspopup="true" title="User Menu">
+                    <span class="avatar-initial" id="avatarInitial">U</span>
+                </button>
+                <div class="profile-dropdown hidden" id="profileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="dropdownUserName">Guest User</div>
+                        <div class="dropdown-phone" id="dropdownUserPhone">Not registered</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="dashboard.html#profile" class="dropdown-item" id="dropdownProfileLink">My Profile</a>
+                    <a href="dashboard.html#emergency" class="dropdown-item" id="dropdownEmergencyLink">Emergency Contacts</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="logoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport Area -->
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" style="max-width: 880px;">
+
+            <!-- Main Content Card: USR-07 Mandatory Service Review -->
+            <section class="review-card" id="reviewContainer" aria-labelledby="reviewHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Empty State (Shown when no pending/completed session awaits review in localStorage) -->
+                    <div id="emptyReviewState" class="empty-state-box hidden">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                            </svg>
+                        </div>
+                        <div class="empty-state-title">No completed service session awaiting review</div>
+                        <p class="empty-state-text">Once a roadside assistance job is completed, you can rate your mechanic and share feedback here before starting your next booking.</p>
+                        <a href="dashboard.html" class="btn-primary" style="margin-top: 8px; text-decoration: none;">
+                            <span>BACK TO DASHBOARD</span>
+                        </a>
+                    </div>
+
+                    <!-- Active Review Form Content -->
+                    <div id="activeReviewContent">
+                        <!-- Page Header Section -->
+                        <div class="review-page-header">
+                            <div class="badge-pill">
+                                <span class="badge-dot" aria-hidden="true"></span>
+                                <span>Mandatory Post-Service Review</span>
+                            </div>
+                            <h1 id="reviewHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                                RATE YOUR EXPERIENCE
+                            </h1>
+                            <p class="subtitle-text" id="reviewSubtext" style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px;">
+                                Review is mandatory · Job completed by <strong id="reviewProviderName">Verified Service Partner</strong>
+                            </p>
+                            <div class="title-accent-bar" aria-hidden="true"></div>
+                        </div>
+
+                        <!-- Main Content: Centered Star Rating & Optional Feedback -->
+                        <form id="reviewForm" class="review-form-body" novalidate>
+                            <div class="rating-section">
+                                <label id="ratingGroupLabel" class="review-section-label">
+                                    OVERALL RATING (MANDATORY)
+                                </label>
+
+                                <div class="star-rating-row" id="starRatingGroup" role="radiogroup" aria-labelledby="ratingGroupLabel">
+                                    <button type="button" class="star-btn" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">
+                                        <svg class="star-svg" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="star-btn" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">
+                                        <svg class="star-svg" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="star-btn" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">
+                                        <svg class="star-svg" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="star-btn" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">
+                                        <svg class="star-svg" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                    <button type="button" class="star-btn" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">
+                                        <svg class="star-svg" width="38" height="38" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                                        </svg>
+                                    </button>
+                                </div>
+                                <div id="selectedRatingText" class="rating-selection-caption" aria-live="polite">
+                                    Select a star rating (1 to 5)
+                                </div>
+                            </div>
+
+                            <div class="feedback-section">
+                                <label for="reviewCommentsTextarea" class="review-field-label">
+                                    OPTIONAL FEEDBACK / COMMENTS
+                                </label>
+                                <textarea
+                                    id="reviewCommentsTextarea"
+                                    class="review-textarea"
+                                    rows="4"
+                                    aria-describedby="reviewPolicyNote reviewError"
+                                ></textarea>
+                                <p id="reviewPolicyNote" class="review-policy-note">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                    </svg>
+                                    <span>Review is mandatory before booking next session. No skip available.</span>
+                                </p>
+                            </div>
+
+                            <!-- Inline Validation Error -->
+                            <div id="reviewError" class="location-feedback error hidden" role="alert" style="margin-top: 16px;">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <span>Please select a star rating from 1 to 5 before submitting your review</span>
+                            </div>
+
+                            <!-- Action Bar (Right-aligned SUBMIT REVIEW - No skip available) -->
+                            <div class="workshop-action-bar">
+                                <button type="submit" id="submitReviewBtn" class="btn-primary" style="padding: 13px 32px;">
+                                    <span>SUBMIT REVIEW</span>
+                                    <span class="btn-icon" aria-hidden="true" style="margin-left: 6px;">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="20 6 9 17 4 12"></polyline>
+                                        </svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

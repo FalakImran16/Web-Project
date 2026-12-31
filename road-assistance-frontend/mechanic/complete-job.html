@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Complete - RoadRelief Mechanic Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container dashboard-header-container">
+            <div class="brand-group">
+                <a href="dashboard.html" class="brand-logo-link" style="text-decoration: none; display: flex; align-items: center; gap: 12px;">
+                    <div class="brand-logo" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                            <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                            <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="brand-identity">
+                        <div class="brand-row">
+                            <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                            <span class="brand-staff-sep" aria-hidden="true">·</span>
+                            <span class="brand-staff-label">Workshop Staff</span>
+                        </div>
+                        <span class="brand-tagline">Verified Mechanic Portal</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="nav-links" aria-label="Mechanic Portal Navigation">
+                <a href="dashboard.html" class="nav-link" id="mechNavPending">Pending</a>
+                <a href="navigation.html" class="nav-link" id="mechNavActive">Active</a>
+                <a href="dashboard.html#done" class="nav-link active" id="mechNavDone" aria-current="page">Done</a>
+                <a href="earnings-profile.html" class="nav-link" id="mechNavEarnings">Earnings</a>
+            </nav>
+
+            <div class="user-profile-menu">
+                <button type="button" class="user-avatar-btn" id="mechMenuBtn" aria-expanded="false" aria-haspopup="true" title="Mechanic Menu">
+                    <span class="avatar-initial" id="mechAvatarInitial">M</span>
+                </button>
+                <div class="profile-dropdown hidden" id="mechProfileDropdown" role="menu">
+                    <div class="dropdown-header">
+                        <div class="dropdown-name" id="mechDropdownName">Workshop Staff</div>
+                        <div class="dropdown-phone" id="mechDropdownWorkshop">Not signed in</div>
+                    </div>
+                    <div class="dropdown-divider"></div>
+                    <a href="login.html" class="dropdown-item text-danger" id="mechLogoutBtn">Sign Out</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard-viewport">
+        <div class="dashboard-container" id="mechanicCompleteContainer" style="max-width: 1040px;">
+            <section class="mechanic-panel-card" aria-labelledby="completeJobHeading">
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+                <div class="card-inner-padding">
+                    <div id="emptyCompleteJobState" class="empty-state-box hidden">
+                        <div class="empty-state-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="empty-state-title">No active job available to complete</div>
+                        <p class="empty-state-text">Accept or arrive at a roadside assistance request before marking a job complete.</p>
+                        <a href="dashboard.html" class="btn-primary" style="margin-top: 8px; text-decoration: none;">
+                            <span>BACK TO PENDING</span>
+                        </a>
+                    </div>
+
+                    <div id="activeCompleteJobContent">
+                        <div class="mechanic-page-header">
+                            <div class="badge-pill">
+                                <span class="badge-dot" aria-hidden="true"></span>
+                                <span>Final Job Confirmation</span>
+                            </div>
+                            <h1 id="completeJobHeading" class="welcome-heading" style="font-size: 26px; margin: 8px 0 4px;">
+                                COMPLETE THIS JOB
+                            </h1>
+                            <p class="subtitle-text" style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 8px;">
+                                Confirm amount and payment · Customer: <span id="completeCustomerName">--</span> · Job ID: <span id="completeJobId">--</span>
+                            </p>
+                            <div class="title-accent-bar" aria-hidden="true"></div>
+                        </div>
+
+                        <form id="completeJobForm" novalidate>
+                            <article class="complete-service-card" aria-labelledby="finalAmountTitle">
+                                <div class="complete-field-group">
+                                    <label id="finalAmountTitle" for="finalServiceAmount" class="complete-field-label">FINAL SERVICE AMOUNT (PKR)</label>
+                                    <input
+                                        type="number"
+                                        id="finalServiceAmount"
+                                        class="complete-amount-input"
+                                        inputmode="decimal"
+                                        min="0.01"
+                                        step="0.01"
+                                        placeholder="Enter final amount"
+                                    >
+                                    <div id="amountValidation" class="complete-validation hidden" role="alert">Enter a positive final service amount.</div>
+                                </div>
+
+                                <fieldset class="complete-field-group complete-payment-group">
+                                    <legend class="complete-field-label">PAYMENT METHOD</legend>
+                                    <label class="complete-radio-option">
+                                        <input type="radio" name="paymentMethod" value="CASH" id="paymentCash">
+                                        <span>CASH</span>
+                                    </label>
+                                    <label class="complete-radio-option">
+                                        <input type="radio" name="paymentMethod" value="ONLINE" id="paymentOnline">
+                                        <span>ONLINE</span>
+                                    </label>
+                                </fieldset>
+
+                                <div class="complete-resolution-group">
+                                    <label class="complete-resolution-option" for="issueResolved">
+                                        <input type="checkbox" id="issueResolved">
+                                        <span>Issue successfully resolved</span>
+                                    </label>
+                                    <div id="resolutionValidation" class="complete-validation hidden" role="alert">Confirm that the issue was successfully resolved.</div>
+                                </div>
+                            </article>
+
+                            <div class="problem-action-bar complete-action-bar">
+                                <a href="dashboard.html" class="btn-mech-reject complete-back-link">BACK TO PENDING</a>
+                                <button type="submit" id="markCompleteBtn" class="btn-primary" style="padding: 13px 30px;">
+                                    <span>MARK COMPLETE</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div id="mechanicRouteNotice" class="location-feedback info hidden" role="status" style="margin-top: 16px;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        <span id="mechanicRouteNoticeText">This screen has not been built yet.</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div id="mechanicToast" class="toast-notification" role="status" aria-live="polite">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="mechanicToastMessage">Status updated.</span>
+    </div>
+
+    <script src="../js/mechanic-api.js"></script>
+</body>
+</html>

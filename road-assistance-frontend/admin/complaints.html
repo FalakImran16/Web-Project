@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Complaints - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body admin-complaints-body">
+    <header class="app-header admin-complaints-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container admin-dashboard-header-container">
+            <a class="brand-group admin-dashboard-brand" href="dashboard.html" aria-label="RoadRelief admin dashboard">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-dashboard-brand-label">Admin Portal</span>
+            </a>
+            <nav class="admin-dashboard-nav" aria-label="Admin navigation">
+                <a class="admin-dashboard-nav-link" href="dashboard.html">Dashboard</a>
+                <a class="admin-dashboard-nav-link" href="workshops.html">Workshops</a>
+                <a class="admin-dashboard-nav-link active" href="complaints.html" aria-current="page">Complaints</a>
+                <a class="admin-dashboard-nav-link" href="recordings.html">Recordings</a>
+                <a class="admin-dashboard-nav-link" href="badges.html">Badges</a>
+            </nav>
+            <button class="admin-logout-button" id="adminLogoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-complaints-main" id="adminComplaints">
+        <div class="admin-complaints-container">
+            <header class="admin-complaints-heading">
+                <h1>Complaints</h1>
+            </header>
+
+            <section class="admin-complaint-tabs" aria-label="Complaint status filters">
+                <button class="admin-complaint-tab active" type="button" data-status="open" aria-pressed="true">
+                    Open <span class="admin-complaint-tab-count" id="openComplaintTabCount">0</span>
+                </button>
+                <button class="admin-complaint-tab" type="button" data-status="in_review" aria-pressed="false">
+                    In Review <span class="admin-complaint-tab-count" id="inReviewComplaintTabCount">0</span>
+                </button>
+                <button class="admin-complaint-tab" type="button" data-status="resolved" aria-pressed="false">
+                    Resolved <span class="admin-complaint-tab-count" id="resolvedComplaintTabCount">0</span>
+                </button>
+            </section>
+
+            <section class="admin-complaint-table-panel" aria-label="Dispute cases">
+                <table class="admin-complaint-table">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="admin-complaint-select-heading"><span class="hidden">Select</span></th>
+                            <th scope="col">Parties</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminComplaintTableBody"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <footer class="admin-complaint-action-bar">
+        <p id="adminComplaintSummary">Showing 0 active dispute cases</p>
+        <button class="admin-complaint-action-button" id="assignComplaintTicketButton" type="button">Assign Ticket</button>
+    </footer>
+
+    <div class="admin-complaint-modal-backdrop hidden" id="complaintDetailModal" role="dialog" aria-modal="true" aria-labelledby="complaintDetailModalTitle">
+        <section class="admin-complaint-modal">
+            <header class="admin-complaint-modal-header">
+                <div>
+                    <p class="admin-complaint-modal-kicker">Dispute case</p>
+                    <h2 id="complaintDetailModalTitle">Complaint details</h2>
+                </div>
+                <button class="admin-complaint-modal-close" id="closeComplaintDetailModal" type="button" aria-label="Close complaint">&times;</button>
+            </header>
+            <div class="admin-complaint-modal-body" id="complaintDetailModalBody"></div>
+        </section>
+    </div>
+
+    <div class="admin-complaint-modal-backdrop hidden" id="complaintAssignModal" role="dialog" aria-modal="true" aria-labelledby="complaintAssignModalTitle">
+        <section class="admin-complaint-modal assignment-modal">
+            <header class="admin-complaint-modal-header">
+                <div>
+                    <p class="admin-complaint-modal-kicker">Ticket assignment</p>
+                    <h2 id="complaintAssignModalTitle">Assign complaint</h2>
+                </div>
+                <button class="admin-complaint-modal-close" id="closeComplaintAssignModal" type="button" aria-label="Close assignment">&times;</button>
+            </header>
+            <form class="admin-complaint-assignment-form" id="complaintAssignmentForm" novalidate>
+                <label for="complaintAdminName">Admin / reviewer name</label>
+                <input id="complaintAdminName" name="adminName" type="text" autocomplete="name" required>
+                <p class="admin-complaint-inline-error" id="complaintAssignmentError" role="alert"></p>
+                <button class="admin-complaint-action-button" type="submit">Assign &amp; Move to In Review</button>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

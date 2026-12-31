@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Badge Management - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body admin-badges-body">
+    <header class="app-header admin-badges-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container admin-dashboard-header-container">
+            <a class="brand-group admin-dashboard-brand" href="dashboard.html" aria-label="RoadRelief admin dashboard">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-dashboard-brand-label">Admin Portal</span>
+            </a>
+            <nav class="admin-dashboard-nav" aria-label="Admin navigation">
+                <a class="admin-dashboard-nav-link" href="dashboard.html">Dashboard</a>
+                <a class="admin-dashboard-nav-link" href="workshops.html">Workshops</a>
+                <a class="admin-dashboard-nav-link" href="complaints.html">Complaints</a>
+                <a class="admin-dashboard-nav-link" href="recordings.html">Recordings</a>
+                <a class="admin-dashboard-nav-link active" href="badges.html" aria-current="page">Badges</a>
+            </nav>
+            <button class="admin-logout-button" id="adminLogoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-badges-main" id="adminBadges">
+        <div class="admin-badges-container">
+            <header class="admin-badges-heading">
+                <h1>Workshop Status Rules</h1>
+                <p>Configurable thresholds for badge assignment</p>
+            </header>
+
+            <form class="admin-badge-rules-form" id="adminBadgeRulesForm" novalidate>
+                <section class="admin-badge-rule-list" aria-label="Badge assignment rules">
+                    <article class="admin-badge-rule-card active-rule">
+                        <div class="admin-badge-rule-fields">
+                            <span class="admin-badge-pill">ACTIVE / VERIFIED</span>
+                            <div class="admin-badge-input-row">
+                                <label for="activeMinRating">Min Rating</label>
+                                <input id="activeMinRating" name="activeMinRating" type="number" min="0" max="5" step="0.1" required>
+                                <label for="activeMaxDisputes">Max Disputes</label>
+                                <input id="activeMaxDisputes" name="activeMaxDisputes" type="number" min="0" step="1" required>
+                            </div>
+                        </div>
+                        <div class="admin-badge-threshold">
+                            <span>Threshold: N &gt;=</span>
+                            <label class="admin-badge-visually-hidden" for="activeThreshold">Active completion threshold percentage</label>
+                            <input id="activeThreshold" name="activeThreshold" type="number" min="0" max="100" step="1" required>
+                            <span>%</span>
+                        </div>
+                    </article>
+
+                    <article class="admin-badge-rule-card warning-rule">
+                        <div class="admin-badge-rule-fields">
+                            <span class="admin-badge-pill">WARNING</span>
+                            <div class="admin-badge-input-row">
+                                <label for="warningMinRating">Min Rating</label>
+                                <input id="warningMinRating" name="warningMinRating" type="number" min="0" max="5" step="0.1" required>
+                                <label for="warningMaxDisputes">Max Disputes</label>
+                                <input id="warningMaxDisputes" name="warningMaxDisputes" type="number" min="0" step="1" required>
+                            </div>
+                        </div>
+                        <div class="admin-badge-threshold">
+                            <span>Threshold: N &gt;=</span>
+                            <label class="admin-badge-visually-hidden" for="warningThreshold">Warning completion threshold percentage</label>
+                            <input id="warningThreshold" name="warningThreshold" type="number" min="0" max="100" step="1" required>
+                            <span>%</span>
+                        </div>
+                    </article>
+
+                    <article class="admin-badge-rule-card suspended-rule">
+                        <div class="admin-badge-rule-fields">
+                            <span class="admin-badge-pill">SUSPENDED</span>
+                            <div class="admin-badge-input-row">
+                                <label for="suspendedRating">Rating &lt;</label>
+                                <input id="suspendedRating" name="suspendedRating" type="number" min="0" max="5" step="0.1" required>
+                                <label for="suspendedDisputes">OR Disputes &gt;</label>
+                                <input id="suspendedDisputes" name="suspendedDisputes" type="number" min="0" step="1" required>
+                            </div>
+                        </div>
+                        <div class="admin-badge-threshold immediate-threshold">Threshold: IMMEDIATE</div>
+                    </article>
+                </section>
+
+                <p class="admin-badge-rules-note">N uses a stored completion rate or the workshop's linked request history. Missing rating, dispute, or completion data is not treated as zero.</p>
+                <p class="admin-badge-rule-feedback" id="adminBadgeRuleFeedback" role="alert" aria-live="polite"></p>
+                <p class="admin-badge-save-status" id="adminBadgeSaveStatus" role="status" aria-live="polite"></p>
+
+                <footer class="admin-badges-action-bar">
+                    <button class="admin-badge-reset-button" id="resetBadgeRules" type="button">Clear Rules</button>
+                    <button class="admin-badge-save-button" type="submit">Save Rules</button>
+                </footer>
+            </form>
+        </div>
+    </main>
+    
+</body>
+</html>

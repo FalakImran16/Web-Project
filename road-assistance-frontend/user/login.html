@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Sign In / Register - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="app-body">
+
+    <!-- Top Header / Navbar (Roadside Emergency Assistance) -->
+    <header class="app-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container">
+            <div class="brand-group">
+                <div class="brand-logo" aria-hidden="true">
+                    <!-- Roadside Assistance Emblem: Wrench/Gear + Road Shield -->
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2L3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z" fill="#161B22" stroke="#F59E0B" stroke-width="1.8"/>
+                        <path d="M9 18l1.8-8h2.4l1.8 8" stroke="#94A3B8" stroke-width="1.4"/>
+                        <path d="M12 11v2M12 15v2" stroke="#F59E0B" stroke-width="1.5"/>
+                        <path d="M15.5 5.5l2 2M16.5 4.5l-2.5 2.5" stroke="#F59E0B" stroke-width="1.6"/>
+                    </svg>
+                </div>
+                <div class="brand-identity">
+                    <div class="brand-row">
+                        <span class="brand-name">Road<span class="brand-accent">Relief</span></span>
+                        <span class="verified-pill">
+                            <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            Verified Mechanic
+                        </span>
+                    </div>
+                    <span class="brand-tagline">Verified Roadside Assistance for Women</span>
+                </div>
+            </div>
+            <!-- Clean unauthenticated state (Right side kept empty) -->
+            <div class="header-right"></div>
+        </div>
+    </header>
+
+    <!-- Main Viewport with Centered Authentication Card -->
+    <main class="main-viewport">
+        <div class="auth-card-wrapper">
+            <section class="auth-card" aria-labelledby="cardHeading">
+                <!-- Top Automotive Hazard Accent Strip -->
+                <div class="card-hazard-strip" aria-hidden="true"></div>
+
+                <div class="card-inner-padding">
+                    <!-- Card Header -->
+                    <div class="card-header">
+                        <div class="badge-pill">
+                            <span class="badge-dot" aria-hidden="true"></span>
+                            <span>Secure Access</span>
+                        </div>
+                        <h1 id="cardHeading" class="card-title">CUSTOMER SIGN IN / REGISTER</h1>
+                        <div class="title-accent-bar" aria-hidden="true"></div>
+                    </div>
+
+                    <!-- Sign In Form -->
+                    <form id="loginForm" class="auth-form" novalidate action="verify-otp.html">
+                        <!-- Full Name Field -->
+                        <div class="form-group">
+                            <label for="nameInput" class="form-label">FULL NAME</label>
+                            <div class="input-container">
+                                <span class="input-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="12" cy="7" r="4"></circle>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="text" 
+                                    id="nameInput" 
+                                    name="fullName" 
+                                    class="form-input" 
+                                    placeholder="Enter your full name" 
+                                    autocomplete="name"
+                                    aria-describedby="nameError"
+                                    required
+                                >
+                            </div>
+                            <p id="nameError" class="error-message hidden" role="alert">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <span>Error: Please enter your name</span>
+                            </p>
+                        </div>
+
+                        <!-- Mobile Phone Field -->
+                        <div class="form-group">
+                            <label for="phoneInput" class="form-label">MOBILE PHONE NUMBER</label>
+                            <div class="input-container">
+                                <span class="input-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                    </svg>
+                                </span>
+                                <input 
+                                    type="tel" 
+                                    id="phoneInput" 
+                                    name="phoneNumber" 
+                                    class="form-input" 
+                                    placeholder="+92 300 0000000" 
+                                    autocomplete="tel"
+                                    aria-describedby="phoneHelper phoneError"
+                                    required
+                                >
+                            </div>
+                            <p id="phoneHelper" class="helper-text">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                                <span>OTP will be sent to this number</span>
+                            </p>
+                            <p id="phoneError" class="error-message hidden" role="alert">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                                </svg>
+                                <span>Error: Valid 11-digit mobile number required</span>
+                            </p>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="form-action-bar">
+                            <button type="submit" id="getOtpBtn" class="btn-primary">
+                                <span>GET OTP</span>
+                                <span class="btn-icon" aria-hidden="true">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                        <polyline points="12 5 19 12 12 19"></polyline>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </section>
+
+            <!-- Trust / Safety Note -->
+            <footer class="trust-footer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>Direct emergency connection to 100% verified roadside mechanics</span>
+            </footer>
+        </div>
+    </main>
+
+    <!-- User Portal Scripts -->
+    <script src="../js/user.js"></script>
+    <script src="../js/api-client.js"></script>
+</body>
+</html>

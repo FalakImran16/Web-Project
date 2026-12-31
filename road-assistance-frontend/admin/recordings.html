@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <title>Archived Sessions - RoadRelief</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/admin.js" defer></script>
+</head>
+<body class="app-body admin-recordings-body">
+    <header class="app-header admin-recordings-header">
+        <div class="hazard-accent-strip" aria-hidden="true"></div>
+        <div class="header-container admin-dashboard-header-container">
+            <a class="brand-group admin-dashboard-brand" href="dashboard.html" aria-label="RoadRelief admin dashboard">
+                <span class="brand-logo" aria-hidden="true">
+                    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2 3 6v6c0 5.25 3.82 10.18 9 11.4 5.18-1.22 9-6.15 9-11.4V6l-9-4z"></path>
+                        <path d="m9 12 2 2 4-4"></path>
+                    </svg>
+                </span>
+                <span class="admin-dashboard-brand-label">Admin Portal</span>
+            </a>
+            <nav class="admin-dashboard-nav" aria-label="Admin navigation">
+                <a class="admin-dashboard-nav-link" href="dashboard.html">Dashboard</a>
+                <a class="admin-dashboard-nav-link" href="workshops.html">Workshops</a>
+                <a class="admin-dashboard-nav-link" href="complaints.html">Complaints</a>
+                <a class="admin-dashboard-nav-link active" href="recordings.html" aria-current="page">Recordings</a>
+                <a class="admin-dashboard-nav-link" href="badges.html">Badges</a>
+            </nav>
+            <button class="admin-logout-button" id="adminLogoutButton" type="button">Logout</button>
+        </div>
+    </header>
+
+    <main class="admin-recordings-main" id="adminRecordings">
+        <div class="admin-recordings-container">
+            <header class="admin-recordings-heading">
+                <div>
+                    <h1>Archived Sessions</h1>
+                    <p>Admin only. Every playback is logged.</p>
+                </div>
+                <label class="admin-recordings-search-label" for="recordingSearch">Search Request ID</label>
+                <input id="recordingSearch" class="admin-recordings-search" type="search" placeholder="Search Request ID..." autocomplete="off">
+            </header>
+
+            <section class="admin-recordings-table-panel" aria-label="Archived session recordings">
+                <div class="admin-recordings-table-scroll">
+                    <table class="admin-recordings-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">REQ ID</th>
+                                <th scope="col">USER</th>
+                                <th scope="col">MECHANIC</th>
+                                <th scope="col">DATE</th>
+                                <th scope="col">DURATION</th>
+                                <th scope="col">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminRecordingsTableBody" aria-live="polite"></tbody>
+                    </table>
+                </div>
+                <p class="admin-recordings-empty hidden" id="adminRecordingsEmpty" role="status">No archived session recordings found.</p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="admin-recordings-action-bar">
+        <p>Every playback saved in recording access logs</p>
+        <button class="admin-recordings-audit-trigger" id="openRecordingAudit" type="button">
+            Audit Trail: Active
+        </button>
+    </footer>
+
+    <div class="admin-recordings-modal-backdrop hidden" id="recordingPlaybackModal" role="dialog" aria-modal="true" aria-labelledby="recordingPlaybackTitle">
+        <section class="admin-recordings-modal">
+            <header class="admin-recordings-modal-header">
+                <div>
+                    <h2 id="recordingPlaybackTitle">Session playback</h2>
+                    <p id="recordingPlaybackRequest"></p>
+                </div>
+                <button class="admin-recordings-modal-close" id="closeRecordingPlayback" type="button" aria-label="Close playback">&times;</button>
+            </header>
+            <div class="admin-recordings-modal-body" id="recordingPlaybackBody"></div>
+        </section>
+    </div>
+
+    <div class="admin-recordings-modal-backdrop hidden" id="recordingAuditModal" role="dialog" aria-modal="true" aria-labelledby="recordingAuditTitle">
+        <section class="admin-recordings-modal admin-recordings-audit-modal">
+            <header class="admin-recordings-modal-header">
+                <div>
+                    <h2 id="recordingAuditTitle">Recording access logs</h2>
+                    <p>Saved playback audit trail</p>
+                </div>
+                <button class="admin-recordings-modal-close" id="closeRecordingAudit" type="button" aria-label="Close audit trail">&times;</button>
+            </header>
+            <div class="admin-recordings-modal-body" id="recordingAuditBody"></div>
+        </section>
+    </div>
+</body>
+</html>
