@@ -3,7 +3,12 @@
  * Pure Vanilla JS (uses PHP Session cookies via credentials: 'include')
  */
 
-const MECHANIC_API_BASE = 'http://localhost/Web-Project/road-assistance-backend/mechanic/api/';
+const IS_LOCAL_MECHANIC_HOST =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const MECHANIC_API_BASE = IS_LOCAL_MECHANIC_HOST
+    ? 'http://localhost/Web-Project/road-assistance-backend/mechanic/api/'
+    : 'https://web-project-73n7.onrender.com/mechanic/api/';
 
 document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('mechanicLoginForm');

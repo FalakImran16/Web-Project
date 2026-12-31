@@ -336,8 +336,11 @@
             if (typeof api?.getDashboard === "function") {
               data = await api.getDashboard(userId);
             } else {
+              const userApiBase = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+                ? "http://localhost/Web-Project/road-assistance-backend/user/api"
+                : "https://web-project-73n7.onrender.com/user/api";
               const res = await fetch(
-                `http://localhost/Web-Project/road-assistance-backend/user/api/get-dashboard.php?userId=${userId}`
+                `${userApiBase}/get-dashboard.php?userId=${userId}`
               );
               data = await res.json();
             }
@@ -378,8 +381,11 @@
             if (typeof window.RoadReliefAPI?.toggleRecording === "function") {
               await window.RoadReliefAPI.toggleRecording(reqId, nextState, userId);
             } else {
+              const userApiBase = (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+                ? "http://localhost/Web-Project/road-assistance-backend/user/api"
+                : "https://web-project-73n7.onrender.com/user/api";
               await fetch(
-                "http://localhost/Web-Project/road-assistance-backend/user/api/toggle-recording.php",
+                `${userApiBase}/toggle-recording.php`,
                 {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },

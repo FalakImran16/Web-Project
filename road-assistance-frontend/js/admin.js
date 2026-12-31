@@ -17,7 +17,12 @@ const ADMIN_RECORDING_KEYS = [
 const ADMIN_RECORDING_ACCESS_LOGS_KEY = 'roadrelief_recording_access_logs';
 const ADMIN_BADGE_RULES_KEY = 'roadrelief_badge_rules';
 
-const ADMIN_API_BASE = '/Web-Project/road-assistance-backend/admin/api';
+const IS_LOCAL_ADMIN_HOST =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const ADMIN_API_BASE = IS_LOCAL_ADMIN_HOST
+    ? '/Web-Project/road-assistance-backend/admin/api'
+    : 'https://web-project-73n7.onrender.com/admin/api';
 
 async function adminApi(endpoint, options = {}) {
   const res = await fetch(`${ADMIN_API_BASE}/${endpoint}`, {

@@ -97,8 +97,14 @@
             if (!statusEl) return;
 
             try {
+                const isLocalHost =
+                    window.location.hostname === 'localhost' ||
+                    window.location.hostname === '127.0.0.1';
+                const profileUrl = isLocalHost
+                    ? 'http://localhost/Web-Project/road-assistance-backend/mechanic/api/profile.php'
+                    : 'https://web-project-73n7.onrender.com/mechanic/api/profile.php';
                 const res = await fetch(
-                    'http://localhost/Web-Project/road-assistance-backend/mechanic/api/profile.php',
+                    profileUrl,
                     { method: 'GET', credentials: 'include' }
                 );
                 if (!res.ok) return;

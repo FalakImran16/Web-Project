@@ -1407,9 +1407,10 @@ function initReview() {
             if (clean && !bases.includes(clean)) bases.push(clean);
         };
 
-        addBase(`${origin}/Web-Project/road-assistance-backend/user/api`);
-        addBase(window.ROAD_RELIEF_API_BASE);
         addBase(window.RoadReliefAPI?.baseUrl);
+        addBase(window.ROAD_RELIEF_API_BASE);
+        addBase('https://web-project-73n7.onrender.com/user/api');
+        addBase(`${origin}/Web-Project/road-assistance-backend/user/api`);
         addBase(`${origin}/Web-Project/road-assistance-backend/api`);
         addBase('../api');
         addBase('../../api');

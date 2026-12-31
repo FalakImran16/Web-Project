@@ -1,5 +1,10 @@
 const RoadReliefAPI = (() => {
-  const BASE_URL = "http://localhost/Web-Project/road-assistance-backend/user/api";
+  const IS_LOCAL_HOST =
+    typeof window !== "undefined" &&
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+  const BASE_URL = IS_LOCAL_HOST
+    ? "http://localhost/Web-Project/road-assistance-backend/user/api"
+    : "https://web-project-73n7.onrender.com/user/api";
 
   function setUserSession(user) {
     const uid = user?.id ?? user?.user_id ?? user?.userId ?? null;
