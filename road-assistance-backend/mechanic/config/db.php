@@ -1,7 +1,21 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "roadrelief_db");
+$host = getenv("DB_HOST") ?: "localhost";
+$port = (int)(getenv("DB_PORT") ?: 3306);
+$user = getenv("DB_USER") ?: "root";
+$pass = getenv("DB_PASS") !== false ? getenv("DB_PASS") : "";
+$db   = getenv("DB_NAME") ?: "roadrelief_db";
+$useSsl = in_array(strtolower((string)(getenv("DB_SSL") ?: "")), ["1", "true", "yes"], true);
 
-if ($conn->connect_error) {
+mysqli_report(MYSQLI_REPORT_OFF);
+$conn = mysqli_init();
+if ($useSsl) {
+    $conn->ssl_set(null, null, null, null, null);
+    $connected = @$conn->real_connect($host, $user, $pass, $db, $port, null, MYSQLI_CLIENT_SSL);
+} else {
+    $connected = @$conn->real_connect($host, $user, $pass, $db, $port);
+}
+
+if (!$connected || $conn->connect_error) {
     header("Content-Type: application/json");
     http_response_code(500);
     echo json_encode(["ok" => false, "error" => "Database connection failed"]);
