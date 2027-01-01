@@ -1,11 +1,34 @@
 <?php
-header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
-header("Access-Control-Allow-Headers: Content-Type");
-header("Access-Control-Allow-Methods: GET, POST, PATCH, PUT, OPTIONS");
+header("Content-Type: application/json; charset=utf-8");
 
-if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-    http_response_code(200);
+$origin = rtrim(trim((string)($_SERVER['HTTP_ORIGIN'] ?? '')), '/');
+if ($origin !== '') {
+    $defaultAllowed = [
+        'https://web-project-road-assistance-fronten.vercel.app',
+    ];
+    $allowedEnv = array_map(
+        static fn(string $v): string => rtrim(trim($v), '/'),
+        array_filter(explode(',', (string)(getenv('CORS_ALLOWED_ORIGINS') ?: '')))
+    );
+    $allowedOrigins = array_values(array_unique(array_merge($defaultAllowed, $allowedEnv)));
+    $isLocalOrigin = (bool)preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#i', $origin);
+
+    if ($isLocalOrigin || in_array($origin, $allowedOrigins, true)) {
+        header("Access-Control-Allow-Origin: " . $origin);
+        header("Vary: Origin");
+        header("Access-Control-Allow-Credentials: true");
+    } else {
+        header("Access-Control-Allow-Origin: *");
+    }
+} else {
+    header("Access-Control-Allow-Origin: *");
+}
+
+header("Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With");
+header("Access-Control-Allow-Methods: GET, POST, PATCH, PUT, DELETE, OPTIONS");
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
     exit;
 }
 
