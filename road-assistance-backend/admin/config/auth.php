@@ -12,11 +12,18 @@ function rr_admin_json(int $status, array $payload): void
 
 function rr_admin_apply_cors(): void
 {
-    $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
+    $origin = rtrim(trim((string)($_SERVER['HTTP_ORIGIN'] ?? '')), '/');
     if ($origin !== '') {
-        $allowedEnv = array_filter(array_map('trim', explode(',', (string)(getenv('CORS_ALLOWED_ORIGINS') ?: ''))));
+        $defaultAllowed = [
+            'https://web-project-road-assistance-fronten.vercel.app',
+        ];
+        $allowedEnv = array_map(
+            static fn(string $v): string => rtrim(trim($v), '/'),
+            array_filter(explode(',', (string)(getenv('CORS_ALLOWED_ORIGINS') ?: '')))
+        );
+        $allowedOrigins = array_values(array_unique(array_merge($defaultAllowed, $allowedEnv)));
         $isLocalOrigin = (bool)preg_match('#^https?://(localhost|127\.0\.0\.1)(:\d+)?$#i', $origin);
-        if ($isLocalOrigin || in_array($origin, $allowedEnv, true)) {
+        if ($isLocalOrigin || in_array($origin, $allowedOrigins, true)) {
             header('Access-Control-Allow-Origin: ' . $origin);
             header('Vary: Origin');
             header('Access-Control-Allow-Credentials: true');
